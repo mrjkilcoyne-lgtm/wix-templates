@@ -1,0 +1,35 @@
+{:paths ["src"]
+ :tasks
+ {gen-all
+  {:doc  "Render every template under templates/ to out/"
+   :requires ([tardai.core])
+   :task (tardai.core/gen-all!)}
+
+  gen-one
+  {:doc  "Render one: bb gen-one --slug manifesto-spread"
+   :requires ([tardai.core])
+   :task
+   (let [args   *command-line-args*
+         after  (next (drop-while (fn [x] (not= "--slug" x)) args))
+         slug   (first after)]
+     (if-not slug
+       (do (println "usage: bb gen-one --slug <slug>") (System/exit 1))
+       (tardai.core/gen-one! slug)))}
+
+  clean
+  {:doc  "Wipe out/"
+   :requires ([babashka.fs :as fs])
+   :task
+   (do (fs/delete-tree "../out")
+       (fs/create-dirs "../out")
+       (println "wiped out/"))}
+
+  manifest
+  {:doc  "Regenerate MANIFEST.md from templates/"
+   :requires ([tardai.core])
+   :task (tardai.core/gen-manifest!)}
+
+  preview
+  {:doc  "Spin up a tiny http-server on out/ for browser preview"
+   :requires ([babashka.http-server :as srv])
+   :task (srv/serve {:port 8765 :dir "../out"})}}}

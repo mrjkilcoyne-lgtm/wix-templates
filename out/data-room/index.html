@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data Room — a gated investor briefing</title>
+<meta name="description" content="Investor data room — gated.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:wght@500;700&display=swap">
+<style>
+:root {
+  --bg: #fafafa;
+  --ink: #101010;
+  --muted: #5b5b5b;
+  --line: #10101015;
+  --accent: #0b3d2e;
+  --face-h: 'Newsreader', Georgia, serif;
+  --face-b: 'IBM Plex Sans', system-ui, sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-synthesis:none;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+
+body{background:var(--bg);color:var(--ink);font-family:var(--face-b);font-size:1rem;line-height:1.55}
+.gate{min-height:80vh;display:grid;place-content:center;text-align:center;padding:6vw;
+     border-bottom:1px solid var(--line)}
+.gate h1{font-family:var(--face-h);font-size:clamp(2rem,4vw,3rem);font-weight:700;
+     margin:0 0 1rem;letter-spacing:-.01em}
+.gate p{color:var(--muted);max-width:42ch;margin:0 auto 2rem}
+.gate__form{display:grid;gap:.75rem;max-width:24rem;margin:0 auto}
+.gate__form label{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;text-align:left;
+     color:var(--muted)}
+.gate__form input{padding:.85rem 1rem;border:1px solid var(--ink);background:#fff;font:inherit}
+.gate__form button{padding:.95rem 1rem;background:var(--accent);color:#fff;font-weight:600;
+     letter-spacing:.04em;border:0}
+.gate__note{font-size:.8rem;margin-top:1.5rem!important}
+.tabnav{position:sticky;top:0;background:var(--bg);
+     padding:1rem 6vw;border-bottom:1px solid var(--line);
+     display:flex;gap:2rem;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;z-index:5}
+.tabnav a{text-decoration:none;color:var(--muted);font-weight:600}
+.tabnav a:hover{color:var(--accent)}
+.tab{padding:5rem 6vw;border-bottom:1px solid var(--line);max-width:64rem;margin:0 auto}
+.tab h2{font-family:var(--face-h);font-size:2.25rem;font-weight:700;margin:0 0 1.5rem;
+     letter-spacing:-.01em}
+.tab p{margin:0 0 1.2em;max-width:60ch}
+.placeholder{display:inline-flex;gap:.5em;align-items:center;padding:.25em .5em;
+border:1px dashed currentColor;font-size:.75rem;opacity:.7}
+.placeholder__tag{font-weight:700;letter-spacing:.08em;font-size:.65rem}
+</style>
+</head>
+<body data-slug="data-room">
+<section class="gate"><h1>Confidential briefing — request access</h1><p>This page contains operating details we share with active investors only. Enter your firm email and we'll send you the link to the full room within one business day.</p><form class="gate__form" method="post" action="#unlock"><label for="gate-email">Email</label><input id="gate-email" type="email" name="email" required="required" placeholder="you@firm.com"><button type="submit">Request access</button></form><p class="gate__note">We'll send the room link within one business day.</p></section>
+<nav class="tabnav"><a href="#thesis">Thesis</a>
+<a href="#traction">Traction</a>
+<a href="#terms">Terms</a></nav><section id="thesis" class="tab"><h2>Thesis</h2><p>Sovereignty is the right unit of analysis for AI infrastructure, not capability. The market currently prices capability and gives sovereignty away for free. That mispricing is the opportunity.</p>
+<p>We build the substrate layer: memory, sensors, model-routing, audit. Customers keep their own loop on their own metal. We charge for the loop, not the model.</p>
+<p>Wedge: founders building agents in-house who don't want to depend on a single vendor's inference endpoint. They will pay for portability today; the rest of the market will pay for it in 18 months.</p></section>
+<section id="traction" class="tab"><h2>Traction</h2><p>TARDIS, our reference sovereign, has been running on Civo K3s with 7+ days of continuous uptime, 59 skills loaded, persistent memory across model swaps. Internal use, not external — included only as proof the architecture stands up.</p>
+<p>Pre-revenue. Pipeline: three design-partner conversations, one signed LOI (subject to close).</p>
+<p>We will not list customer logos until they are real and consented. Anything else is theatre.</p></section>
+<section id="terms" class="tab"><h2>Terms</h2><p>£1.2M SAFE, post-money cap to be negotiated. Discount band 15–20%. Pro-rata up to 5%.</p>
+<p>Use of funds: 14 months of runway across two engineers, infra, and one design-partner success role.</p>
+<p>We will share the full financial model and substrate architecture spec on request, after the gate. The spec is the product. Read it before you decide.</p></section></body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Landing Protocol — a numbered-frames SaaS landing</title>
+<meta name="description" content="A protocol, not a pitch.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root {
+  --bg: #0b0f14;
+  --surface: #111821;
+  --ink: #e7eef5;
+  --muted: #7e8b9a;
+  --line: #22303d;
+  --accent: #7cf0c2;
+  --face-h: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --face-b: 'Inter', system-ui, sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-synthesis:none;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+
+body{background:var(--bg);color:var(--ink);font-family:var(--face-b);font-size:1rem;line-height:1.5}
+.hero{max-width:1200px;margin:0 auto;padding:14vh 6vw 8vh;border-bottom:1px solid var(--line)}
+.hero__eyebrow{font-family:var(--face-h);font-size:.75rem;letter-spacing:.2em;
+     text-transform:uppercase;color:var(--accent);margin:0 0 1.5rem}
+.hero__h{font-family:var(--face-h);font-weight:700;font-size:clamp(2.5rem,6vw,5rem);
+     letter-spacing:-.03em;line-height:.95;margin:0 0 1.25rem;max-width:18ch}
+.hero__sub{color:var(--muted);font-size:1.25rem;max-width:48ch;margin:0 0 2.5rem}
+.hero__cta{display:inline-block;background:var(--accent);color:#0b0f14;
+     padding:1rem 1.75rem;font-family:var(--face-h);font-weight:700;
+     letter-spacing:.04em;text-decoration:none}
+.proto{display:flex;flex-direction:column}
+.proto__frame{display:grid;grid-template-columns:6rem 1fr;gap:2rem;
+     padding:5rem 6vw;border-bottom:1px solid var(--line);align-items:start}
+.proto__num{font-family:var(--face-h);font-size:3rem;color:var(--accent);
+     font-weight:700;line-height:1}
+.proto__h{font-family:var(--face-h);font-size:1.75rem;margin:0 0 .8rem;
+     letter-spacing:-.02em;font-weight:700}
+.proto__b{color:var(--muted);max-width:64ch;font-size:1.1rem}
+@media(min-width:64rem){.proto__frame{grid-template-columns:8rem 1fr}}
+.placeholder{display:inline-flex;gap:.5em;align-items:center;padding:.25em .5em;
+border:1px dashed currentColor;font-size:.75rem;opacity:.7}
+.placeholder__tag{font-weight:700;letter-spacing:.08em;font-size:.65rem}
+</style>
+</head>
+<body data-slug="landing-protocol">
+<section class="hero"><p class="hero__eyebrow">// the.protocol</p><h1 class="hero__h">Ship the loop, not the demo.</h1><p class="hero__sub">A small set of primitives for getting a long-running agent into production. No SDK. No framework. Just five protocol frames you implement yourself.</p><a class="hero__cta" href="#frame-01">Read the spec</a></section>
+<section class="proto"><div class="proto__frame"><div class="proto__num">01</div><h2 class="proto__h">Define the loop, not the model.</h2><p class="proto__b">Pick the smallest possible unit of work the agent owns end-to-end. The model is interchangeable; the loop is not. Write the loop down before you write any prompts.</p></div>
+<div class="proto__frame"><div class="proto__num">02</div><h2 class="proto__h">Persist memory the agent can read.</h2><p class="proto__b">Two stores: episodic (what happened) and semantic (what is true). The agent must be able to read both without your help. If it can't, you don't have a sovereign — you have a stateless toy.</p></div>
+<div class="proto__frame"><div class="proto__num">03</div><h2 class="proto__h">Pick a substrate the agent can survive.</h2><p class="proto__b">If the substrate is a managed inference endpoint, the agent dies when the vendor changes a flag. Pick a substrate the agent could be moved off in a day. Local-first beats serverless beats SaaS.</p></div>
+<div class="proto__frame"><div class="proto__num">04</div><h2 class="proto__h">Wire the senses before the skills.</h2><p class="proto__b">Skills compound only when the agent can perceive the world they act on. Sensors first, actuators second. A blind agent with 50 tools is worse than a sighted agent with 5.</p></div>
+<div class="proto__frame"><div class="proto__num">05</div><h2 class="proto__h">Audit before deploy, not before commit.</h2><p class="proto__b">Pre-commit hooks block humans, not agents. Put the audit at the deploy gate, where the agent's actions are reversible cheaply. Commit-time audits create false confidence and slow real work.</p></div></section></body>
+</html>

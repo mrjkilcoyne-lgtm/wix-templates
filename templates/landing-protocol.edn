@@ -1,0 +1,58 @@
+{:slug     "landing-protocol"
+ :category "saas-landing"
+ :status   :built
+ :title    "Landing Protocol — a numbered-frames SaaS landing"
+ :tagline  "Hero plus five full-width numbered protocol frames; no carousel, no testimonials section by default."
+
+ :tokens
+ {:bg          "#0b0f14"
+  :surface     "#111821"
+  :ink         "#e7eef5"
+  :muted       "#7e8b9a"
+  :line        "#22303d"
+  :accent      "#7cf0c2"
+  :face-h      "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
+  :face-b      "'Inter', system-ui, sans-serif"}
+
+ :head
+ {:description "A protocol, not a pitch."
+  :fonts ["https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@500;700&display=swap"]
+  :css "
+body{background:var(--bg);color:var(--ink);font-family:var(--face-b);font-size:1rem;line-height:1.5}
+.hero{max-width:1200px;margin:0 auto;padding:14vh 6vw 8vh;border-bottom:1px solid var(--line)}
+.hero__eyebrow{font-family:var(--face-h);font-size:.75rem;letter-spacing:.2em;
+     text-transform:uppercase;color:var(--accent);margin:0 0 1.5rem}
+.hero__h{font-family:var(--face-h);font-weight:700;font-size:clamp(2.5rem,6vw,5rem);
+     letter-spacing:-.03em;line-height:.95;margin:0 0 1.25rem;max-width:18ch}
+.hero__sub{color:var(--muted);font-size:1.25rem;max-width:48ch;margin:0 0 2.5rem}
+.hero__cta{display:inline-block;background:var(--accent);color:#0b0f14;
+     padding:1rem 1.75rem;font-family:var(--face-h);font-weight:700;
+     letter-spacing:.04em;text-decoration:none}
+.proto{display:flex;flex-direction:column}
+.proto__frame{display:grid;grid-template-columns:6rem 1fr;gap:2rem;
+     padding:5rem 6vw;border-bottom:1px solid var(--line);align-items:start}
+.proto__num{font-family:var(--face-h);font-size:3rem;color:var(--accent);
+     font-weight:700;line-height:1}
+.proto__h{font-family:var(--face-h);font-size:1.75rem;margin:0 0 .8rem;
+     letter-spacing:-.02em;font-weight:700}
+.proto__b{color:var(--muted);max-width:64ch;font-size:1.1rem}
+@media(min-width:64rem){.proto__frame{grid-template-columns:8rem 1fr}}"}
+
+ :body
+ [{:type     :hero+cta
+   :eyebrow  "// the.protocol"
+   :headline "Ship the loop, not the demo."
+   :sub      "A small set of primitives for getting a long-running agent into production. No SDK. No framework. Just five protocol frames you implement yourself."
+   :cta      {:label "Read the spec" :href "#frame-01"}}
+  {:type :protocol
+   :steps
+   [{:title "Define the loop, not the model."
+     :body  "Pick the smallest possible unit of work the agent owns end-to-end. The model is interchangeable; the loop is not. Write the loop down before you write any prompts."}
+    {:title "Persist memory the agent can read."
+     :body  "Two stores: episodic (what happened) and semantic (what is true). The agent must be able to read both without your help. If it can't, you don't have a sovereign — you have a stateless toy."}
+    {:title "Pick a substrate the agent can survive."
+     :body  "If the substrate is a managed inference endpoint, the agent dies when the vendor changes a flag. Pick a substrate the agent could be moved off in a day. Local-first beats serverless beats SaaS."}
+    {:title "Wire the senses before the skills."
+     :body  "Skills compound only when the agent can perceive the world they act on. Sensors first, actuators second. A blind agent with 50 tools is worse than a sighted agent with 5."}
+    {:title "Audit before deploy, not before commit."
+     :body  "Pre-commit hooks block humans, not agents. Put the audit at the deploy gate, where the agent's actions are reversible cheaply. Commit-time audits create false confidence and slow real work."}]}]}

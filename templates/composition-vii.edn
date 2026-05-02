@@ -1,0 +1,36 @@
+{:slug     "composition-vii"
+ :category "manifesto"
+ :status   :built
+ :reference "Wassily Kandinsky — Composition VII (1913), Bauhaus theory, 'Point and Line to Plane' (1926)"
+ :title    "Composition VII — a manifesto in geometric force"
+ :tagline  "Three movements: overture (orbit), andante (argument), coda (action). Geometry is the argument; type fills in around it."
+
+ :design-vocabulary
+ {:thesis      "Circles, triangles and lines as compositional FORCES — not decoration. Music-driven layout: each section is a different instrument with its own rhythm. Visual rhythm overrides DOM hierarchy."
+  :palette     {:bone     "#f1ead6"  ; canvas
+                :ink      "#0d0a08"  ; line
+                :vermilion "#d8351a"
+                :cobalt   "#15366b"
+                :canary   "#f4c430"
+                :emerald  "#1f5d3a"
+                :violet   "#4a2470"
+                :rose     "#e88aa3"}
+  :typography  {:display "Bebas Neue (Bauhaus condensed)"
+                :sans    "Space Grotesk (geometric humanist)"
+                :pairing "Display set HUGE in clamp(3.6rem,12vw,11rem); body sans at clamp(.95rem,1.3vw,1.15rem). Bauhaus ratios."}
+  :layout      "Three full-viewport stages. Each is a CSS Grid with named lines (edge-l, field-l, centre, field-r, edge-r). Geometry uses absolute positioning with rotate(), shapes via clip-path:polygon(). Bauhaus-style asymmetric weight."}
+
+ :design-moves
+ {:orbit       "Conic-gradient sun (animated via @property --hue-orbit cycling 0deg→360deg over 38s); cobalt triangle on hard-light blend mode tilting between -12deg and 2deg; dot+bar+chevron+halfring composition forming Composition VII silhouette."
+  :score       "Per-paragraph small geometric marks (circle, triangle, square, ring, bar) acting as musical notation in the margin — visual rhythm aligned to text rhythm."
+  :pull-quote  "Pull-quote breaks the column entirely, set on a horizontal canary band edge-to-edge, blockquote in display weight."
+  :coda        "12×8 grid stage with three radial-gradient colour blooms in screen blend mode. Big shapes (60vmin border-circle, 46vmin clip-path triangle) at the edges. CTA tilted-press hover (translate -3px -3px)."
+  :animations  {:hue-orbit       "38s linear infinite — the conic gradient hue rotates"
+                :triangle-tilt   "12s ease-in-out alternate — the cobalt triangle breathes"
+                :reduced-motion  "both halt at @media (prefers-reduced-motion: reduce)"}}
+
+ :real-world-use "A manifesto / argument page where rhythm matters more than scroll. Suitable for: think-tank position papers, founder essays, movement charters, conference keynote micro-sites. NOT suitable for: product landings, e-commerce, anything below B2B-niche traffic."
+
+ :browser-gates
+ {:required ["CSS Grid", "clip-path", "conic-gradient", "mix-blend-mode"]
+  :progressive ["@property (Safari 16.4+, Chrome 85+) — without it, hue-rotate stays static which still reads correctly"]}}

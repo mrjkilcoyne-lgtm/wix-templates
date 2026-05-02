@@ -1,0 +1,64 @@
+{:slug     "lily-pond"
+ :category "ambient-portfolio"
+ :status   :spec
+ :reference "Claude Monet — Water Lilies grands décorations (1914–26), Giverny series, Impressionist atmospheric studies"
+ :title    "Lily Pond — an ambient portfolio under shifting light"
+ :tagline  "Soft transitions, low contrast within a huge tonal range, time-of-day variation. No harsh edges. Deep contemplation."
+
+ :design-vocabulary
+ {:thesis     "Light, atmosphere, water surface. Same composition under different light. The portfolio archive is a single canvas; the only thing that shifts is the time of day. Reading it is patience, not navigation."
+  :palette
+  {:dawn-violet
+   {:base       "#5b4a78"
+    :highlight  "#a890c8"
+    :water      "#6e7da8"
+    :shadow     "#2c1e44"
+    :leaf       "#3d5a3e"
+    :flower     "#e8c0d0"}
+   :midday-emerald
+   {:base       "#3d6e58"
+    :highlight  "#a8c890"
+    :water      "#5e8f7a"
+    :shadow     "#1c3828"
+    :leaf       "#2c4a30"
+    :flower     "#f0e0a8"}
+   :dusk-coral
+   {:base       "#7a4a48"
+    :highlight  "#e8a890"
+    :water      "#8a6a5a"
+    :shadow     "#3a1e18"
+    :leaf       "#4a3a2a"
+    :flower     "#f0c8a8"}
+   :rule "Same composition, three palettes. Switch via @media(prefers-color-scheme), via View Transitions API on the time-toggle, or via timed cycle on the landing."}
+  :typography {:serif "Cormorant Infant — soft brackets, low x-height, dissolves into the canvas"
+               :sans  "Italiana for display only — wide letterforms, low-contrast"}}
+
+ :design-moves
+ {:water-surface
+  "SVG <filter> chain: feTurbulence type=fractalNoise baseFrequency=0.008 0.018 numOctaves=3 → feGaussianBlur stdDeviation=4 → feDisplacementMap scale=22 applied to a ::before layer that holds the page's tonal underwash. Reads as ripple."
+
+  :atmospheric-layering
+  "Each portfolio item sits inside a translucent panel with backdrop-filter:blur(28px) saturate(1.05). Behind the panel, a slow-drifting hue-rotated radial-gradient atmosphere. The blur is the haze; the panel is the lily-pad."
+
+  :time-of-day-shift
+  "View Transitions API on the time-toggle (dawn/midday/dusk button group). Each transition retargets ::view-transition-group(root), giving a 1200ms cross-fade where the underwash colour-shifts and the highlight gradients migrate. On browsers without View Transitions: a CSS class-swap with all transitionable properties at 1200ms ease-in-out — gracefully equivalent."
+
+  :haze
+  "radial-gradient with very low opacity stops (0%, 14%, 26%) layered three-deep at different positions; mix-blend-mode:soft-light. Adds depth without contrast — Monet's signature."
+
+  :brushwork-grain
+  "feTurbulence at 0.6 frequency, 1 octave, fed through feColorMatrix to rotate hue ±30° around mid-tone, composited via mix-blend-mode:overlay at 14% opacity. Reads as visible-brushwork, never as 'noise'."
+
+  :portfolio-as-pond
+  "Items arranged in a quasi-Voronoi layout (CSS Grid with explicit grid-template-areas drawing organic-shaped clusters). No card borders. Items reveal on slow hover (400ms ease-out fade-in of caption); never on click — clicks open the work in a separate viewport that itself dissolves into and out of view."}
+
+ :real-world-use
+ "An ambient portfolio / archive / artist-residency journal. Real clients: fine-art photographers, ceramicists, perfumers, wine importers, landscape architects, writers' retreats. NOT for: anyone whose work demands hard edges or a strong CTA."
+
+ :why-spec-not-built
+ "View Transitions API support is uneven (Safari 18+ / Chrome 111+, Firefox not yet shipping) and the soft-edged Voronoi layout requires an authoring discipline that earns its place over a session of design iteration with the artist whose work fills the pond. The vocabulary here is sufficient for the next session to build it — the discipline is in the cross-fade and the haze, not in shipping skeletons."
+
+ :browser-gates
+ {:required    ["SVG filters", "CSS multi-layer backgrounds"]
+  :progressive ["View Transitions API (graceful: CSS class-swap at 1200ms equivalent)"
+                "backdrop-filter (graceful: solid translucent panel)"]}}

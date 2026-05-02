@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compound Eye — a specimen catalogue rendered in beetle-shell</title>
+<meta name="description" content="An insect-vocabulary catalogue page. Hex tessellation as primary structure; iridescent gradients; segmented body sections; compound-eye motif.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  /* ── animated custom properties: the iridescence is real ───────────── */
+  @property --iridescence { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+  @property --shimmer     { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+
+  :root{
+    /* Beetle palette — oil-slick on chitin, sampled from Chrysochroa,
+       Phanaeus and the Christmas beetle. Never one colour at a time. */
+    --chitin:   #0c0a0d;
+    --shell-1:  #0e3344;   /* deep teal, chrysochroa carapace          */
+    --shell-2:  #1f6b48;   /* emerald, dorsal ridge                    */
+    --shell-3:  #b08a2b;   /* gold, scutellum                          */
+    --shell-4:  #6c1e4a;   /* magenta, thoracic underside              */
+    --shell-5:  #2a1456;   /* indigo, elytra fringe                    */
+    --shell-6:  #c44824;   /* cinnabar, abdominal segments             */
+
+    --bone:     #f0ead8;
+    --pupil:    #f4d35e;
+    --rule:     #1c1719;
+
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+    --serif:'Spectral', Georgia, serif;
+  }
+
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--chitin);color:var(--bone);font-family:var(--serif);overflow-x:clip}
+
+  /* ── chitin substrate: micro-stipple under everything ─────────────── */
+  body{
+    background:
+      radial-gradient(circle at 18% 22%, rgba(255,255,255,.03) 0 .6px, transparent .8px),
+      radial-gradient(circle at 78% 68%, rgba(255,255,255,.025) 0 .6px, transparent .8px),
+      radial-gradient(circle at 42% 88%, rgba(255,255,255,.018) 0 .5px, transparent .7px),
+      var(--chitin);
+    background-size:5px 5px, 6px 6px, 7px 7px, auto;
+  }
+
+  /* ── header band: compound eye motif ─────────────────────────────── */
+  header.thorax{
+    position:relative;padding:5vh 5vw 4vh;border-bottom:1px solid #1f1a1c;
+    display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:2rem;
+    background:
+      radial-gradient(circle at 50% 0%, #1a2b34 0%, transparent 60%),
+      var(--chitin);
+  }
+  .crest{
+    width:64px;height:64px;
+    background: conic-gradient(from var(--iridescence),
+      var(--shell-1) 0deg, var(--shell-2) 60deg, var(--shell-3) 120deg,
+      var(--shell-4) 180deg, var(--shell-5) 240deg, var(--shell-6) 300deg, var(--shell-1) 360deg);
+    clip-path: polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+    animation: shimmer 14s linear infinite;
+    filter: saturate(1.3);
+  }
+  @keyframes shimmer { to { --iridescence: 360deg; } }
+
+  .ident h1{font-family:var(--mono);font-weight:700;font-size:1rem;letter-spacing:.18em;text-transform:uppercase;margin:0;color:var(--bone)}
+  .ident p{font-family:var(--mono);font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:#867b6e;margin:.4rem 0 0}
+
+  nav.thorax__nav{display:flex;gap:2.4rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase}
+  nav.thorax__nav a{color:#a99c8d;text-decoration:none;padding:.4rem 0;border-bottom:1px solid transparent;transition:color .25s,border-color .25s}
+  nav.thorax__nav a:hover, nav.thorax__nav a:focus-visible{color:var(--pupil);border-bottom-color:var(--pupil);outline:none}
+
+  /* ── HERO: the compound eye itself ────────────────────────────────
+     A grid of hex cells, each one tinted with a slightly different
+     iridescent slice, giving the impression of one larger eye made of
+     many fragmentary views. */
+
+  .eye{
+    position:relative;padding:8vh 5vw 10vh;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, #133140 0%, transparent 70%),
+      var(--chitin);
+    overflow:hidden;
+  }
+  .eye__title{
+    font-family:var(--serif);font-weight:400;font-size:clamp(2rem,5.4vw,4.2rem);
+    line-height:1.06;letter-spacing:-.005em;margin:0 0 1rem;color:var(--bone);
+    max-width:22ch;
+  }
+  .eye__title em{font-style:italic;color:#e5d28a;font-family:var(--serif);font-weight:400}
+  .eye__sub{
+    font-family:var(--mono);font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;
+    color:#a99c8d;margin:0 0 4vh;max-width:60ch;line-height:1.5;
+  }
+
+  .hexgrid{
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
+    gap: 6px;
+    margin-top:4vh;
+  }
+  .hex{
+    aspect-ratio: 1 / 1.155;
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    position:relative;overflow:hidden;
+    background:
+      conic-gradient(from var(--iridescence, 0deg),
+        var(--shell-1), var(--shell-2), var(--shell-3),
+        var(--shell-4), var(--shell-5), var(--shell-6), var(--shell-1));
+    transform: translateY(0);
+    transition: transform .35s cubic-bezier(.2,.8,.2,1), filter .35s;
+    will-change: transform;
+    filter: saturate(1.1) brightness(.92);
+  }
+  /* offset every other column for true tessellation */
+  .hex:nth-child(odd){ transform: translateY(40%); }
+  .hex:hover, .hex:focus-visible{ filter: saturate(1.6) brightness(1.1); transform: translateY(-3%) scale(1.04); outline:none; z-index:2 }
+  .hex:nth-child(odd):hover, .hex:nth-child(odd):focus-visible{ transform: translateY(38%) scale(1.04); }
+
+  /* per-cell hue spin so the eye reads as a field, not 60 identical dots */
+  .hex:nth-child(7n+1) { --iridescence:  20deg; }
+  .hex:nth-child(7n+2) { --iridescence:  70deg; }
+  .hex:nth-child(7n+3) { --iridescence: 120deg; }
+  .hex:nth-child(7n+4) { --iridescence: 180deg; }
+  .hex:nth-child(7n+5) { --iridescence: 230deg; }
+  .hex:nth-child(7n+6) { --iridescence: 290deg; }
+  .hex:nth-child(7n)   { --iridescence: 340deg; }
+
+  /* highlight on each lens — the bright pinprick of a wet eye */
+  .hex::after{
+    content:"";position:absolute;left:18%;top:14%;width:24%;height:24%;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 70%);
+    pointer-events:none;
+  }
+
+  /* ── SEGMENT — body section pattern ─────────────────────────────
+     Each "section" of the page is a body segment. The chitin frame
+     wraps it; the segment-numbers run as a phylogenetic counter. */
+
+  .segment{
+    position:relative;border-top:1px solid #1f1a1c;border-bottom:1px solid #1f1a1c;
+    padding:7vh 5vw 8vh;
+    background:
+      linear-gradient(180deg, transparent 0%, transparent 92%, rgba(0,0,0,.4) 100%),
+      var(--chitin);
+  }
+  .segment::before, .segment::after{
+    content:"";position:absolute;left:0;right:0;height:6px;
+    background-image:
+      radial-gradient(circle at 50% 50%, var(--shell-3) 0 2px, transparent 2.5px);
+    background-size:14px 6px;background-repeat:repeat-x;
+    opacity:.55;
+  }
+  .segment::before{top:-3px}
+  .segment::after{bottom:-3px}
+
+  .segment__head{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:3vh}
+  .segment__num{
+    font-family:var(--mono);font-size:.7rem;letter-spacing:.32em;text-transform:uppercase;color:#867b6e;
+  }
+  .segment__num b{color:var(--pupil);font-weight:500;margin-right:.6rem}
+  .segment__h{
+    font-family:var(--serif);font-weight:400;font-size:clamp(1.4rem,3.2vw,2.4rem);
+    line-height:1.1;letter-spacing:-.005em;margin:0;color:var(--bone);
+  }
+  .segment__h em{color:#e5d28a;font-style:italic}
+
+  /* ── specimen card grid ─────────────────────────────────────────── */
+  .specimens{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;
+    background:#1f1a1c;border:1px solid #1f1a1c;
+    margin-top:2vh;
+  }
+  .specimen{
+    background:#15131a;padding:2.4rem 1.8rem;display:grid;grid-template-rows:auto auto 1fr auto;gap:1rem;
+    position:relative;transition:background .3s;
+  }
+  .specimen:hover, .specimen:focus-within{background:#1c1822}
+
+  .specimen__lens{
+    width:96px;height:108px;
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    background: conic-gradient(from var(--iridescence,0deg),
+      var(--shell-1), var(--shell-2), var(--shell-3),
+      var(--shell-4), var(--shell-5), var(--shell-6), var(--shell-1));
+    position:relative;flex:none;
+  }
+  .specimen__lens::after{
+    content:"";position:absolute;left:22%;top:18%;width:22%;height:22%;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,255,255,.85),transparent 70%);
+  }
+
+  .specimen:nth-child(6n+1) .specimen__lens{ --iridescence:30deg }
+  .specimen:nth-child(6n+2) .specimen__lens{ --iridescence:90deg }
+  .specimen:nth-child(6n+3) .specimen__lens{ --iridescence:150deg }
+  .specimen:nth-child(6n+4) .specimen__lens{ --iridescence:210deg }
+  .specimen:nth-child(6n+5) .specimen__lens{ --iridescence:270deg }
+  .specimen:nth-child(6n)   .specimen__lens{ --iridescence:330deg }
+
+  .specimen__id{font-family:var(--mono);font-size:.66rem;letter-spacing:.28em;text-transform:uppercase;color:#867b6e}
+  .specimen__id b{color:var(--pupil);font-weight:500}
+
+  .specimen__name{
+    margin:0;font-family:var(--serif);font-style:italic;font-weight:400;
+    font-size:1.25rem;line-height:1.25;color:var(--bone);
+  }
+  .specimen__name span{font-style:normal;display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:#a99c8d;margin-top:.4rem}
+
+  .specimen__notes{font-size:.92rem;line-height:1.5;color:#beb3a3;margin:0}
+  .specimen__notes b{color:#e5d28a;font-weight:600}
+
+  .specimen__meta{
+    display:flex;justify-content:space-between;font-family:var(--mono);font-size:.66rem;
+    letter-spacing:.16em;text-transform:uppercase;color:#867b6e;
+    border-top:1px solid #1f1a1c;padding-top:.8rem;
+  }
+
+  /* ── data strip (the dorsal stripe of the catalogue) ──────────── */
+  .stripe{
+    background: linear-gradient(90deg,
+      var(--shell-1) 0%, var(--shell-2) 18%, var(--shell-3) 36%,
+      var(--shell-4) 54%, var(--shell-5) 72%, var(--shell-6) 90%, var(--shell-1) 100%);
+    background-size:200% 100%;
+    animation:slide 28s linear infinite;
+    color:#0a0509;
+    padding:1.4rem 5vw;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:1.4rem;
+    font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;
+    border-top:1px solid #2a242a;border-bottom:1px solid #2a242a;
+  }
+  @keyframes slide { to { background-position: 200% 0; } }
+  .stripe span{display:flex;align-items:center;gap:.6rem}
+  .stripe span::before{content:"";width:8px;height:8px;background:#0a0509;border-radius:50%;display:inline-block}
+
+  /* ── footer (the abdomen) ─────────────────────────────────────── */
+  footer.abdomen{
+    padding:6vh 5vw;background:#0a0709;border-top:1px solid #1f1a1c;
+    display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:center;
+    font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:#867b6e;
+  }
+  footer.abdomen a{color:var(--pupil);text-decoration:none;border-bottom:1px solid transparent}
+  footer.abdomen a:hover{border-bottom-color:var(--pupil)}
+
+  /* ── reduced motion ─────────────────────────────────────────── */
+  @media (prefers-reduced-motion: reduce){
+    .crest, .stripe{animation:none}
+  }
+
+  /* ── responsive ────────────────────────────────────────────── */
+  @media (max-width:720px){
+    header.thorax{grid-template-columns:auto 1fr;}
+    nav.thorax__nav{grid-column:1/-1;justify-content:flex-start;flex-wrap:wrap;gap:1.2rem;margin-top:1rem}
+    .specimens{grid-template-columns:1fr}
+    .hexgrid{grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:4px}
+  }
+
+  :focus-visible{outline:2px solid var(--pupil);outline-offset:3px}
+</style>
+</head>
+<body>
+
+<header class="thorax">
+  <div class="crest" aria-hidden="true"></div>
+  <div class="ident">
+    <h1>Compound Eye</h1>
+    <p>Iridescent specimen catalogue · Vol. III · 2026</p>
+  </div>
+  <nav class="thorax__nav" aria-label="Catalogue">
+    <a href="#field">Field</a>
+    <a href="#specimens">Specimens</a>
+    <a href="#methods">Methods</a>
+    <a href="#deposit">Deposit</a>
+  </nav>
+</header>
+
+<section class="eye" aria-label="Hero — the compound eye">
+  <h2 class="eye__title">A catalogue is <em>not a list</em>. It is a way of looking.</h2>
+  <p class="eye__sub">— each cell below is one facet of one eye. We are looking at the same field; we are seeing different fragments of it. The catalogue is the field. Click into a specimen to lock the focus.</p>
+
+  <div class="hexgrid" role="list" aria-label="Compound-eye field; decorative">
+    <!-- 56 hex facets — kept inline rather than generated, the grid is the artwork -->
+    <span class="hex" role="listitem"></span><span class="hex" role="listitem"></span>
+    <span class="hex" role="listitem"></span><span class="hex" role="listitem"></span>
+    <span class="hex" role="listitem"></span><span class="hex" role="listitem"></span>
+    <span class="hex" role="listitem"></span><span class="hex" role="listitem"></span>
+    <span class="hex" role="listitem"></span><span class="hex" role="listitem"></span>
+    <span class="hex" role="listitem"></span><span class="hex" role="listitem"></span>
+    <span class="hex" role="listitem"></span><span class="hex" role="listitem"></span>
+    <span class="hex" role="listitem"></span><span class="hex" role="listitem"></span>
+    <span class="hex" role="listitem"></span><span class="hex" role="listitem"></span>
+    <span class="hex" role="listitem"></span><span class="hex" role="listitem"></span>
+    <span class="hex" role="listitem"></span><span class="hex" role="listitem"></span>
+    <span class="hex" role="listitem"></span><span class="hex" role="listitem"></span>
+    <span class="hex" role="listitem"></span><span class="hex" role="listitem"></span>
+    <span class="hex" role="listitem"></span><span class="hex" role="listitem"></span>
+    <span class="hex" role="listitem"></span><span class="hex" role="listitem"></span>
+    <span class="hex" role="listitem"></span><span class="hex" role="listitem"></span>
+    <span class="hex" role="listitem"></span><span class="hex" role="listitem"></span>
+    <span class="hex" role="listitem"></span><span class="hex" role="listitem"></span>
+    <span class="hex" role="listitem"></span><span class="hex" role="listitem"></span>
+    <span class="hex" role="listitem"></span><span class="hex" role="listitem"></span>
+    <span class="hex" role="listitem"></span><span class="hex" role="listitem"></span>
+    <span class="hex" role="listitem"></span><span class="hex" role="listitem"></span>
+    <span class="hex" role="listitem"></span><span class="hex" role="listitem"></span>
+    <span class="hex" role="listitem"></span><span class="hex" role="listitem"></span>
+    <span class="hex" role="listitem"></span><span class="hex" role="listitem"></span>
+    <span class="hex" role="listitem"></span><span class="hex" role="listitem"></span>
+    <span class="hex" role="listitem"></span><span class="hex" role="listitem"></span>
+  </div>
+</section>
+
+<div class="stripe" aria-hidden="true">
+  <span>Family Buprestidae</span>
+  <span>n = 142 specimens</span>
+  <span>Method · live capture &amp; release</span>
+  <span>Field · CANZUK</span>
+  <span>Vol III</span>
+</div>
+
+<section id="field" class="segment" aria-label="Segment one — field notes">
+  <div class="segment__head">
+    <span class="segment__num"><b>I</b> Tergum · Field notes</span>
+    <h2 class="segment__h">What we found <em>between the bracken</em>.</h2>
+  </div>
+  <p style="max-width:62ch;line-height:1.6;color:#beb3a3;margin:0 0 2vh">
+    Three weeks in the Welsh Marches with three nets and one collecting tin. Specimens listed below were photographed, measured, and released within the hour. No mounting; no killing jars. The catalogue is a record of attention, not extraction.
+  </p>
+</section>
+
+<section id="specimens" class="segment" aria-label="Segment two — specimens">
+  <div class="segment__head">
+    <span class="segment__num"><b>II</b> Mesothorax · Specimens</span>
+    <h2 class="segment__h">Six lenses, six animals, <em>one eye doing the looking</em>.</h2>
+  </div>
+
+  <div class="specimens" role="list">
+    <article class="specimen" role="listitem">
+      <span class="specimen__lens" aria-hidden="true"></span>
+      <span class="specimen__id"><b>BU-001</b> · 04.04.2026 · Marford</span>
+      <h3 class="specimen__name">Buprestis octoguttata <span>Eight-spotted jewel beetle</span></h3>
+      <p class="specimen__notes">Found on dead Scots pine. Carapace shifts <b>teal to gold</b> through 40°. Eight pale yellow spots on elytra; a mark like a constellation seen edge-on.</p>
+      <div class="specimen__meta"><span>14 mm ♀</span><span>Released 11:42</span></div>
+    </article>
+
+    <article class="specimen" role="listitem">
+      <span class="specimen__lens" aria-hidden="true"></span>
+      <span class="specimen__id"><b>CC-002</b> · 04.04.2026 · Marford</span>
+      <h3 class="specimen__name">Calosoma sycophanta <span>Forest caterpillar hunter</span></h3>
+      <p class="specimen__notes">Hunting on oak trunk. Elytra in <b>green-bronze with violet edge</b>. Fast, unbothered by handling. Returned to base of same oak.</p>
+      <div class="specimen__meta"><span>26 mm ♂</span><span>Released 13:18</span></div>
+    </article>
+
+    <article class="specimen" role="listitem">
+      <span class="specimen__lens" aria-hidden="true"></span>
+      <span class="specimen__id"><b>RR-003</b> · 05.04.2026 · Erddig</span>
+      <h3 class="specimen__name">Rosalia alpina <span>Rosalia longicorn</span></h3>
+      <p class="specimen__notes">On felled beech. Pale <b>blue-grey ground with black tufted antennae</b>. Listed UK BAP priority. Photographed only.</p>
+      <div class="specimen__meta"><span>34 mm ♂</span><span>Released 09:05</span></div>
+    </article>
+
+    <article class="specimen" role="listitem">
+      <span class="specimen__lens" aria-hidden="true"></span>
+      <span class="specimen__id"><b>PI-004</b> · 05.04.2026 · Erddig</span>
+      <h3 class="specimen__name">Phosphuga atrata <span>Black snail beetle</span></h3>
+      <p class="specimen__notes">Under leaf litter on slug trail. Matte <b>jet, micro-stippled</b>; the only specimen with no iridescence — included for contrast.</p>
+      <div class="specimen__meta"><span>12 mm —</span><span>Released 10:30</span></div>
+    </article>
+
+    <article class="specimen" role="listitem">
+      <span class="specimen__lens" aria-hidden="true"></span>
+      <span class="specimen__id"><b>CV-005</b> · 06.04.2026 · Llanymynech</span>
+      <h3 class="specimen__name">Chrysolina herbacea <span>Mint leaf beetle</span></h3>
+      <p class="specimen__notes">On streamside mint. <b>Teal-emerald shimmer</b>; the carapace seems to hold moisture in tiny grooves. Loved being photographed.</p>
+      <div class="specimen__meta"><span>9 mm ♀</span><span>Released 15:51</span></div>
+    </article>
+
+    <article class="specimen" role="listitem">
+      <span class="specimen__lens" aria-hidden="true"></span>
+      <span class="specimen__id"><b>CY-006</b> · 06.04.2026 · Llanymynech</span>
+      <h3 class="specimen__name">Cetonia aurata <span>Rose chafer</span></h3>
+      <p class="specimen__notes">On bramble flower. <b>Metallic green with copper underside</b>; flew off humming the moment the tin lid lifted.</p>
+      <div class="specimen__meta"><span>17 mm —</span><span>Released 16:22</span></div>
+    </article>
+  </div>
+</section>
+
+<section id="methods" class="segment" aria-label="Segment three — methods">
+  <div class="segment__head">
+    <span class="segment__num"><b>III</b> Metathorax · Methods</span>
+    <h2 class="segment__h">How we look without taking.</h2>
+  </div>
+  <p style="max-width:62ch;line-height:1.6;color:#beb3a3;margin:0 0 1.4vh">
+    A linen sheet beneath the net. A pair of soft-tip forceps. A 60 mm macro lens. A field-tin with a hinged glass lid. No alcohol. No pinning. No labels stuck to specimens. Field notes are pencil; specimen IDs are assigned on release.
+  </p>
+  <p style="max-width:62ch;line-height:1.6;color:#beb3a3;margin:0">
+    The colour values listed for each specimen are read from the photograph in HSL, then re-rendered as the iridescent gradients you see above. The hex you click is the specimen <em>as the eye saw it</em>, not as the camera did.
+  </p>
+</section>
+
+<section id="deposit" class="segment" aria-label="Segment four — deposit">
+  <div class="segment__head">
+    <span class="segment__num"><b>IV</b> Abdomen · Deposit</span>
+    <h2 class="segment__h">Submit a sighting.</h2>
+  </div>
+  <p style="max-width:62ch;line-height:1.6;color:#beb3a3;margin:0 0 2vh">
+    If you photograph a beetle you cannot identify, send the picture and the location. We do not need a perfect image. We do need the date, the host plant, and whether the animal was released.
+  </p>
+  <a href="mailto:field@compound-eye.studio" style="display:inline-block;font-family:var(--mono);font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;color:var(--pupil);text-decoration:none;padding:1rem 1.6rem;border:1px solid var(--pupil);transition:background .25s,color .25s">field@compound-eye.studio &nbsp;↗</a>
+</section>
+
+<footer class="abdomen">
+  <span>Compound Eye · Vol. III · 142 specimens · Welsh Marches · 2026</span>
+  <span><a href="#">RSS</a> &nbsp; <a href="#">CSV</a> &nbsp; <a href="#">Plates</a></span>
+</footer>
+
+</body>
+</html>

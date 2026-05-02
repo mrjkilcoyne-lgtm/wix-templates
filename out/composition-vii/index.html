@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Composition VII — a manifesto in geometric force</title>
+<meta name="description" content="A Kandinsky-vocabulary manifesto page. Circles, triangles and lines as compositional forces; rhythm overrides scroll; Bauhaus typography.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  @property --hue-orbit { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+  @property --triangle-tilt { syntax: '<angle>'; inherits: false; initial-value: -8deg; }
+
+  :root{
+    --bone:#f1ead6;
+    --ink:#0d0a08;
+    --vermilion:#d8351a;
+    --cobalt:#15366b;
+    --canary:#f4c430;
+    --emerald:#1f5d3a;
+    --violet:#4a2470;
+    --rose:#e88aa3;
+    --rule:#0d0a0833;
+    --display:'Bebas Neue','Archivo Black',Impact,sans-serif;
+    --sans:'Space Grotesk',ui-sans-serif,system-ui,sans-serif;
+  }
+
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bone);color:var(--ink);font-family:var(--sans);overflow-x:clip}
+  body{
+    background:
+      radial-gradient(circle at 12% 18%, #f6f0dc 0%, transparent 32%),
+      radial-gradient(circle at 88% 84%, #ece2c6 0%, transparent 38%),
+      var(--bone);
+  }
+
+  /* ── grain underlay (a screen-printed surface, not a photo) ───────────── */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;mix-blend-mode:multiply;opacity:.18;
+    background-image:
+      radial-gradient(circle at 25% 35%, #00000022 0 .8px, transparent 1px),
+      radial-gradient(circle at 75% 65%, #00000022 0 .8px, transparent 1px);
+    background-size:3px 3px,4px 4px;
+  }
+
+  /* ── stage: a viewport-tall composition, not a "section" ─────────────── */
+  .stage{
+    position:relative;
+    min-height:100vh;
+    display:grid;
+    grid-template-columns: [edge-l] 4vw [field-l] 1fr [centre] 1fr [field-r] 4vw [edge-r];
+    grid-template-rows:    [top] 6vh [a] 1fr [b] 1fr [c] 6vh [bottom];
+    isolation:isolate;
+  }
+
+  /* ── ACT I — opening overture (the orbit) ────────────────────────────── */
+  .stage--overture{
+    grid-template-rows:[top] 8vh [a] 1fr [b] 1fr [c] 8vh [bottom];
+    min-height:100vh;
+  }
+
+  .orbit{
+    grid-column:edge-l/edge-r;grid-row:top/bottom;
+    position:relative;z-index:1;pointer-events:none;
+  }
+  .orbit__sun{
+    position:absolute;top:18%;left:62%;width:38vmin;height:38vmin;border-radius:50%;
+    background:
+      conic-gradient(from var(--hue-orbit),
+        var(--canary) 0deg, var(--vermilion) 70deg, var(--rose) 140deg,
+        var(--cobalt) 210deg, var(--emerald) 280deg, var(--canary) 360deg);
+    filter:saturate(1.05);
+    animation:orbit 38s linear infinite;
+    box-shadow:0 0 0 .4vmin var(--bone), 0 0 0 .5vmin var(--ink);
+  }
+  .orbit__moon{
+    position:absolute;top:54%;left:9%;width:18vmin;height:18vmin;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #fff 0%, var(--rose) 40%, var(--vermilion) 100%);
+    mix-blend-mode:multiply;
+  }
+  .orbit__triangle{
+    position:absolute;top:40%;left:40%;width:30vmin;height:30vmin;
+    background:var(--cobalt);
+    clip-path:polygon(50% 0,100% 100%,0 100%);
+    transform:rotate(var(--triangle-tilt));
+    transform-origin:50% 75%;
+    mix-blend-mode:hard-light;
+    animation:tilt 12s ease-in-out infinite alternate;
+    opacity:.92;
+  }
+  .orbit__bar{
+    position:absolute;height:.4vmin;background:var(--ink);transform-origin:left center;
+  }
+  .orbit__bar.b1{top:30%;left:6%;width:42vw;transform:rotate(11deg)}
+  .orbit__bar.b2{top:72%;left:30%;width:55vw;transform:rotate(-6deg);background:var(--vermilion);height:.6vmin}
+  .orbit__bar.b3{top:14%;left:48%;width:18vw;transform:rotate(67deg);background:var(--emerald);height:.3vmin}
+  .orbit__bar.b4{top:62%;left:5%;width:26vw;transform:rotate(-22deg)}
+
+  .orbit__chevron{
+    position:absolute;top:24%;left:18%;width:14vmin;height:14vmin;
+    border:.4vmin solid var(--ink);border-right:none;border-bottom:none;
+    transform:rotate(45deg);
+  }
+  .orbit__halfring{
+    position:absolute;top:60%;left:60%;width:22vmin;height:11vmin;
+    border:.5vmin solid var(--vermilion);border-bottom:none;border-radius:11vmin 11vmin 0 0;
+    transform:rotate(-12deg);
+  }
+  .orbit__crosshatch{
+    position:absolute;top:8%;left:4%;width:14vmin;height:14vmin;opacity:.7;
+    background:
+      repeating-linear-gradient(45deg,  var(--ink) 0 1.5px, transparent 1.5px 8px),
+      repeating-linear-gradient(-45deg, var(--ink) 0 1.5px, transparent 1.5px 8px);
+    mix-blend-mode:multiply;
+  }
+  .orbit__dot{position:absolute;width:2.4vmin;height:2.4vmin;border-radius:50%;background:var(--violet)}
+  .orbit__dot.d1{top:14%;left:30%}
+  .orbit__dot.d2{top:84%;left:74%;background:var(--emerald)}
+  .orbit__dot.d3{top:44%;left:88%;background:var(--canary);width:3.2vmin;height:3.2vmin}
+
+  @keyframes orbit { to { --hue-orbit: 360deg; } }
+  @keyframes tilt  { from { transform:rotate(-12deg); } to { transform:rotate(2deg); } }
+
+  /* ── overture text ───────────────────────────────────────────────────── */
+  .overture-meta{
+    grid-column:field-l/centre;grid-row:a/b;align-self:start;
+    z-index:3;font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;
+    margin-top:1.2rem;color:var(--ink);
+  }
+  .overture-meta::before{content:"";display:inline-block;width:1.6rem;height:1px;background:var(--ink);vertical-align:middle;margin-right:.8rem}
+
+  .overture-title{
+    grid-column:field-l/field-r;grid-row:b/c;align-self:end;
+    z-index:3;
+    font-family:var(--display);font-weight:400;font-size:clamp(3.6rem,12vw,11rem);
+    line-height:.86;letter-spacing:-.005em;margin:0;
+    color:var(--ink);
+  }
+  .overture-title em{font-style:normal;color:var(--vermilion)}
+  .overture-title b {font-weight:400;color:var(--cobalt)}
+  .overture-title .sub{
+    display:block;font-family:var(--sans);font-weight:500;
+    font-size:clamp(.95rem,1.3vw,1.15rem);letter-spacing:.04em;text-transform:none;
+    color:var(--ink);margin-top:1.4rem;max-width:38ch;line-height:1.45;
+  }
+
+  .overture-foot{
+    grid-column:field-l/field-r;grid-row:c/bottom;align-self:end;
+    z-index:3;display:flex;justify-content:space-between;align-items:end;gap:2rem;
+    font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;
+  }
+  .overture-foot a{
+    color:var(--ink);text-decoration:none;border:1.5px solid var(--ink);padding:.9rem 1.6rem;
+    background:var(--canary);font-weight:700;letter-spacing:.18em;
+    transition:transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s;
+  }
+  .overture-foot a:hover, .overture-foot a:focus-visible{
+    transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink);outline:none;
+  }
+
+  /* ── ACT II — andante (manifesto body, geometry as paragraph anchors) ── */
+  .andante{
+    position:relative;padding:14vh 0;background:var(--bone);
+    border-top:2px solid var(--ink);
+  }
+  .andante__rule{position:absolute;top:0;left:0;height:8px;width:36%;background:var(--vermilion)}
+  .andante__rule.r2{top:0;left:36%;width:8%;background:var(--cobalt)}
+  .andante__rule.r3{top:0;left:44%;width:18%;background:var(--canary)}
+  .andante__rule.r4{top:0;left:62%;width:38%;background:var(--ink)}
+
+  .andante__inner{
+    max-width:none;display:grid;
+    grid-template-columns: 1fr min(56ch,72vw) 1fr;
+    column-gap:2vw;row-gap:5vh;padding:0 4vw;
+  }
+  .andante__inner > *{grid-column:2}
+
+  .andante h2{
+    grid-column:1/-1;
+    font-family:var(--display);font-weight:400;
+    font-size:clamp(2.2rem,6.5vw,5.4rem);line-height:.94;margin:0 0 1rem;letter-spacing:-.005em;
+    text-align:center;
+  }
+  .andante h2 span{color:var(--vermilion)}
+
+  .andante p{font-size:1.15rem;line-height:1.55;margin:0 0 1.2em;color:var(--ink)}
+  .andante p:first-of-type::first-letter{
+    font-family:var(--display);font-size:5.6em;float:left;line-height:.78;
+    padding:.04em .12em 0 0;color:var(--cobalt);
+  }
+
+  /* the score: small geometric marks aligned to paragraph rhythm */
+  .score{grid-column:1/2;justify-self:end;align-self:start;padding-top:.4rem;display:flex;flex-direction:column;gap:1.6rem}
+  .score__mark{display:block;width:48px;height:48px;flex:none}
+  .score__mark.circle{border-radius:50%;background:var(--vermilion)}
+  .score__mark.tri{background:var(--cobalt);clip-path:polygon(50% 0,100% 100%,0 100%)}
+  .score__mark.square{background:var(--canary);transform:rotate(12deg)}
+  .score__mark.ring{border:6px solid var(--emerald);border-radius:50%}
+  .score__mark.bar{height:8px;background:var(--ink);transform:rotate(-6deg)}
+
+  .score--right{grid-column:3/4;justify-self:start;align-items:flex-start}
+
+  .pq{
+    grid-column:1/-1;display:grid;grid-template-columns:1fr min(60ch,76vw) 1fr;align-items:center;
+    margin:5vh 0;padding:6vh 0;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);
+    background:linear-gradient(90deg,transparent,var(--canary)24%,var(--canary)76%,transparent);
+  }
+  .pq blockquote{
+    grid-column:2;margin:0;font-family:var(--display);font-weight:400;font-size:clamp(1.6rem,4.4vw,3.2rem);
+    line-height:1.02;text-align:center;letter-spacing:-.005em;
+  }
+  .pq blockquote em{font-style:normal;color:var(--vermilion)}
+  .pq cite{display:block;margin-top:1.4rem;font-family:var(--sans);font-style:normal;font-size:.72rem;
+    letter-spacing:.28em;text-transform:uppercase;font-weight:500}
+
+  /* ── ACT III — coda (the closing CTA in three movements) ─────────────── */
+  .coda{
+    position:relative;background:var(--ink);color:var(--bone);overflow:hidden;
+    min-height:78vh;display:grid;
+    grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(8,1fr);
+    padding:8vh 4vw;
+  }
+  .coda::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(circle at 18% 28%, var(--cobalt) 0%, transparent 26%),
+      radial-gradient(circle at 82% 72%, var(--vermilion) 0%, transparent 22%),
+      radial-gradient(circle at 60% 10%, var(--canary) 0%, transparent 14%);
+    opacity:.85;mix-blend-mode:screen;
+  }
+  .coda > *{position:relative;z-index:2}
+
+  .coda__num{
+    grid-column:1/3;grid-row:1/3;font-family:var(--display);font-size:clamp(4rem,12vw,9rem);
+    line-height:.8;color:var(--canary);margin:0;
+  }
+  .coda__h{
+    grid-column:3/12;grid-row:1/4;align-self:end;
+    font-family:var(--display);font-size:clamp(2.4rem,6.6vw,5.2rem);line-height:.95;margin:0;
+  }
+  .coda__p{
+    grid-column:3/9;grid-row:4/6;font-size:1.05rem;line-height:1.55;color:#e6dcc4;margin:0;
+  }
+  .coda__list{
+    grid-column:3/13;grid-row:6/8;display:grid;grid-template-columns:repeat(3,1fr);gap:2.2rem;margin:0;padding:0;list-style:none;
+  }
+  .coda__list li{
+    border-top:2px solid var(--canary);padding-top:1rem;font-size:.95rem;line-height:1.4;
+  }
+  .coda__list li b{display:block;font-family:var(--display);font-size:1.4rem;letter-spacing:.02em;color:var(--canary);margin-bottom:.4rem}
+
+  .coda__cta{
+    grid-column:9/13;grid-row:1/3;align-self:start;justify-self:end;
+    display:inline-block;padding:1.2rem 2rem;background:var(--vermilion);color:var(--bone);
+    font-family:var(--display);font-size:1.4rem;letter-spacing:.08em;text-decoration:none;
+    border:2px solid var(--bone);
+    transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s;
+  }
+  .coda__cta:hover, .coda__cta:focus-visible{
+    transform:translate(-3px,-3px);background:var(--canary);color:var(--ink);outline:none;
+  }
+  .coda__cta::after{content:" ↗"}
+
+  .coda__shape{position:absolute;pointer-events:none;z-index:1}
+  .coda__shape.big-circle{
+    top:-20vmin;right:-15vmin;width:60vmin;height:60vmin;border-radius:50%;
+    border:1.5vmin solid var(--canary);opacity:.55;
+  }
+  .coda__shape.big-tri{
+    bottom:-10vmin;left:-6vmin;width:46vmin;height:46vmin;
+    background:var(--vermilion);clip-path:polygon(50% 0,100% 100%,0 100%);
+    transform:rotate(18deg);opacity:.32;
+  }
+  .coda__shape.thin-bar{
+    top:42%;left:0;width:100%;height:2px;background:var(--canary);transform:rotate(-3deg);opacity:.3;
+  }
+
+  .colophon{
+    background:var(--bone);color:var(--ink);padding:3vh 4vw;border-top:2px solid var(--ink);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;
+    font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;
+  }
+  .colophon nav{display:flex;gap:1.4rem}
+  .colophon a{color:var(--ink);text-decoration:none;border-bottom:1.5px solid transparent}
+  .colophon a:hover, .colophon a:focus-visible{border-bottom-color:var(--vermilion);outline:none}
+
+  /* ── responsive: collapse the orbit but keep the geometry ───────────── */
+  @media (max-width: 760px){
+    .overture-title{font-size:clamp(3rem,18vw,6rem)}
+    .orbit__sun{width:54vmin;height:54vmin;top:6%;left:34%}
+    .orbit__triangle{width:42vmin;height:42vmin;top:46%;left:18%}
+    .andante__inner{grid-template-columns:1fr}
+    .andante__inner > *{grid-column:1}
+    .score{flex-direction:row;flex-wrap:wrap;justify-self:start}
+    .pq{grid-template-columns:1fr}
+    .pq blockquote{grid-column:1;padding:0 6vw}
+    .coda{grid-template-columns:1fr}
+    .coda__num{grid-column:1;grid-row:1}
+    .coda__h{grid-column:1;grid-row:2}
+    .coda__cta{grid-column:1;grid-row:3;justify-self:start}
+    .coda__p{grid-column:1;grid-row:4}
+    .coda__list{grid-column:1;grid-row:5;grid-template-columns:1fr}
+  }
+
+  /* ── reduced motion: stop the orbit, hold the position ─────────────── */
+  @media (prefers-reduced-motion: reduce){
+    .orbit__sun, .orbit__triangle{animation:none}
+  }
+
+  /* ── focus ring (high-contrast, not generic) ─────────────────────── */
+  :focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
+</style>
+</head>
+<body>
+
+<header class="stage stage--overture" aria-label="Overture">
+  <div class="orbit" aria-hidden="true">
+    <div class="orbit__crosshatch"></div>
+    <div class="orbit__sun"></div>
+    <div class="orbit__triangle"></div>
+    <div class="orbit__moon"></div>
+    <div class="orbit__halfring"></div>
+    <div class="orbit__chevron"></div>
+    <span class="orbit__bar b1"></span>
+    <span class="orbit__bar b2"></span>
+    <span class="orbit__bar b3"></span>
+    <span class="orbit__bar b4"></span>
+    <span class="orbit__dot d1"></span>
+    <span class="orbit__dot d2"></span>
+    <span class="orbit__dot d3"></span>
+  </div>
+
+  <p class="overture-meta">Manifesto · Composition VII · Opus I</p>
+
+  <h1 class="overture-title">
+    Sound <em>before</em><br>
+    <b>signal</b> before sense.
+    <span class="sub">A manifesto in geometric force. Three movements. Read it as you would hear an orchestra: forwards, but not in a line.</span>
+  </h1>
+
+  <div class="overture-foot">
+    <span>Movement I of III · Allegro</span>
+    <a href="#andante">Begin reading ↓</a>
+    <span>Est. 6 min · No analytics</span>
+  </div>
+</header>
+
+<main id="andante" class="andante" aria-label="Andante: the argument">
+  <span class="andante__rule"></span>
+  <span class="andante__rule r2"></span>
+  <span class="andante__rule r3"></span>
+  <span class="andante__rule r4"></span>
+
+  <div class="andante__inner">
+
+    <h2>The argument arrives <span>not in lines</span> but in shapes.</h2>
+
+    <div class="score" aria-hidden="true">
+      <span class="score__mark circle"></span>
+      <span class="score__mark bar"></span>
+      <span class="score__mark tri"></span>
+    </div>
+
+    <p>For a hundred years we have written manifestos in lines, and read them in lines, and disagreed about them in lines. The result is that we have produced a great deal of agreement on the shape of disagreement, and very little movement.</p>
+
+    <p>A line is a shape with no opinion of its own. It defers to the next line, and the line after that, and you reach the end of the page having moved through a corridor. The corridor was the argument. You did not see anything in it.</p>
+
+    <p>This page is not a corridor. It is a room with three movements. The shapes are the argument. The text fills in around them. If you read the words and miss the geometry you have only heard the libretto, not the symphony.</p>
+
+    <div class="score score--right" aria-hidden="true">
+      <span class="score__mark ring"></span>
+      <span class="score__mark square"></span>
+      <span class="score__mark circle" style="background:var(--canary)"></span>
+    </div>
+
+    <p>Take the orbit at the top of this page. The yellow disk is not decoration. It is the proposition. The blue triangle pointing into it is the counter-proposition. The red bar slicing across both is the argument refusing to settle on either side. Everything else is rhythm.</p>
+
+    <p>You scrolled past it. Most readers do. They read words because words are familiar. The geometry is the more honest claim — the words are only the part that survives translation.</p>
+
+    <div class="pq">
+      <blockquote>
+        Geometry is what you cannot <em>argue</em> away.
+        <cite>— Composition VII, §3</cite>
+      </blockquote>
+    </div>
+
+    <p>What follows is the argument written out, for those who want it in lines. It is the same argument as the orbit. The shapes were faster. The lines are slower but they survive a screen reader.</p>
+
+    <div class="score" aria-hidden="true">
+      <span class="score__mark tri"></span>
+      <span class="score__mark circle" style="background:var(--cobalt)"></span>
+      <span class="score__mark bar" style="background:var(--vermilion)"></span>
+    </div>
+
+    <p><b>The argument:</b> A manifesto is a small machine for producing courage. Most manifestos fail because they produce only agreement, which is courage's cousin and its substitute. A manifesto that produces agreement has done a quarter of its job. The rest of the job is rhythm — what reads, what stops you reading, what you carry into the next room.</p>
+
+    <p>This page is built so that the rhythm survives even when the words are gone. Strip the text out. The shapes still mean something. That is the test.</p>
+
+    <p>If your manifesto reads identically as plain text on Medium, it was never a manifesto. It was a memo with confidence.</p>
+  </div>
+</main>
+
+<section class="coda" aria-label="Coda: the action">
+  <span class="coda__shape big-circle"></span>
+  <span class="coda__shape big-tri"></span>
+  <span class="coda__shape thin-bar"></span>
+
+  <p class="coda__num">III.</p>
+  <h2 class="coda__h">Now do<br>something<br>with it.</h2>
+
+  <a class="coda__cta" href="#commit">Sign the manifesto</a>
+
+  <p class="coda__p">A manifesto without a hand attached to it is a poem. There is nothing wrong with poems, but they do not move things. If the argument convinced you, the next geometry is the one you draw with your name.</p>
+
+  <ul class="coda__list">
+    <li><b>Read</b>The full essay, no shapes, in plain text. For accessibility tools and stubborn linear thinkers.</li>
+    <li><b>Sign</b>Add your name to the public list. No email harvesting. Names are a commitment, not a lead.</li>
+    <li><b>Reply</b>Send a counter-manifesto. The best reply gets the next page.</li>
+  </ul>
+</section>
+
+<footer class="colophon">
+  <span>Composition VII · 2026</span>
+  <nav>
+    <a href="#">Plain text</a>
+    <a href="#">RSS</a>
+    <a href="#">Source</a>
+    <a href="#">Colophon</a>
+  </nav>
+  <span>Set in Bebas Neue &amp; Space Grotesk</span>
+</footer>
+
+</body>
+</html>

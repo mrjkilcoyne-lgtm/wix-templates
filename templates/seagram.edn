@@ -1,0 +1,35 @@
+{:slug     "seagram"
+ :category "high-conviction-landing"
+ :status   :built
+ :reference "Mark Rothko — Seagram Murals (1958–59), Houston Chapel (1971), late colour-field period"
+ :title    "Seagram — a high-conviction landing in three colour bands"
+ :tagline  "Three viewport-tall fields of saturated, modulated colour. Almost no text. The offer is felt before it is read."
+
+ :design-vocabulary
+ {:thesis      "Colour AS content. Three horizontal bands; each band a layered radial-gradient field with edge bleed and breath. The eye reads the wall before it reads the words. Threshold states. Meditation-pace."
+  :palette     {:band-i  "Maroon over plum-black: edge #1c0608, mid #4a0d12, core #7a1620, bleed #9a2630"
+                :band-ii "Ochre over umber-black: edge #1a0e04, mid #3e2106, core #7a4912, bleed #a8651a"
+                :band-iii "Crimson into vermilion: edge #0c0405, mid #320a0c, core #8a1414, bleed #c12a18"
+                :rule    "Never pure black. Every dark has an undertone — purple-black, umber-black, plum-black."}
+  :typography  {:serif "Cormorant Garamond — italic for the offer band, regular for the question band"
+                :sans  "Inter / system sans for label-strip only — set tiny (.62-.68rem) with .32-.42em letter-spacing"
+                :rule  "Type is HUGE (clamp(2.4rem,6.4vw,5.2rem)) and single-weight. Almost no body text."}}
+
+ :design-moves
+ {:field-construction "Each band is built from FOUR layered radial-gradients: (1) frame ellipse painting edge colour around the field, (2-3) two off-centre bleed gradients giving uneven warmth, (4) the core ellipse defining the field. Solid background colour is the fallback."
+  :grain "Repeating radial-gradient dot pattern at 4-5-7px multiples, mix-blend-mode:multiply, opacity:.85. Reads as canvas tooth, not noise."
+  :breath "::after pseudo-element, blur(28px) saturate(1.05), animation:breathe 22s alternate translating ±1.4% and scaling 1.02-1.04. Almost-imperceptible motion."
+  :frames "::before/::after frame-fades top and bottom of each band — currentColor at .16 opacity — make the wall around the field explicit."
+  :threshold "6px solid #0a0507 between bands so they read as three paintings, not one painting in three colours."
+  :cta "Single button per band. Border:1px currentColor. Hover transitions background to currentColor and inverts text to charcoal, while letter-spacing widens .36em→.42em (the threshold opening)."}
+
+ :real-world-use "A high-conviction landing where the offer is felt before it's read. The example built here — 'Seagram' — is a fictitious one-afternoon strategy sitting at £4,800. Real clients: solo psychotherapists, expensive consultancies, single-creator commission practices, anything where the price implies the customer should feel the room before reading the price."
+
+ :anti-patterns
+ ["No testimonials. No logo bar. No feature grid. No FAQ. No newsletter capture. The discipline IS the design."
+  "No imagery. The colour fields are the imagery."
+  "No carousel, no scroll-jacking, no parallax — Rothko did not animate."]
+
+ :browser-gates
+ {:required ["CSS multi-layer backgrounds", "mix-blend-mode", "backdrop-filter (degraded gracefully on Firefox <103)"]
+  :progressive []}}

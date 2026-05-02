@@ -1,0 +1,47 @@
+{:slug     "murmuration"
+ :category "movement-event"
+ :status   :spec
+ :reference "Birds — V-formation flight, plumage iridescence, song-as-territory, peacock / kingfisher / kestrel / magpie / hummingbird palettes, starling murmurations"
+ :title    "Murmuration — an event page that arrives in formation"
+ :tagline  "V-formation typography. Plumage palettes per page. Layered foreground/midground/background like wings. Scroll-driven flight paths."
+
+ :design-vocabulary
+ {:thesis     "A movement page should arrive like a flock. Lines of text in pursuit angles. Items that fly in on scroll, pivoting on transform-origin. Plumage iridescence carries the mood. Background, midground, foreground interpenetrate like overlapping wings."
+  :palette
+  {:peacock     {:eye "#0a4d6e" :body "#1f8a9e" :crest "#2a6e3e" :iris "#c8a14e" :rule "deep teal-emerald-gold for keynote/manifesto events"}
+   :kingfisher  {:back "#0a8eb8" :belly "#d8631c" :rule "saturation cyan + warm rust — high-contrast call to action"}
+   :kestrel     {:rust "#b85a2c" :pale "#f0d4a8" :bar "#3a2a1c" :rule "earthy + watchful — research/conservation"}
+   :magpie      {:black "#0a0a0a" :white "#f4f0e8" :sheen "#3a4a8a" :rule "monochrome with a single iridescent flash"}
+   :hummingbird {:emerald "#1f8a4e" :ruby "#e62a4a" :iris "#c8a14e" :rule "saturated jewel — celebratory / launch event"}}
+  :typography {:display "Fraunces — display optical-size axis used heavily for V-formation lines"
+               :sans   "Inter Tight for utility"}}
+
+ :design-moves
+ {:v-formation-typography
+  "Each line of the headline is its own block, position:absolute, with transform-origin and rotate angles forming a V. CSS Anchor Positioning (anchor-name on the lead bird, position-anchor: --lead) lets the trailing lines pursue the lead at consistent angles. On browsers without anchor positioning, fixed-rotation fallback."
+
+  :plumage-iridescence
+  "Layered text-shadow chain — five offsets in five plumage colours at progressively reducing opacity — gives the headline a beetle/feather sheen. Hue-rotates 6deg on hover via @property --plumage."
+
+  :wing-layering
+  "Three SVG layers per section: background-feather (large feather silhouettes via clip-path:ellipse(), opacity .14), midground (medium feathers, opacity .32), foreground (sharp feathers, opacity .8). Each layer transforms at a different rate on scroll-driven animation (View Timeline) — true parallax via scroll, not via JS scroll listener."
+
+  :flight-on-scroll
+  "Each event card has an SVG <animateMotion> along a bezier path tied to View Timeline animation-range:entry-cover. As the viewport enters the card, the bird-icon flies along the bezier from off-screen to its perch. No JS."
+
+  :territorial-song
+  "Each section is announced by a small SVG sonogram glyph — three rising bars in plumage colour — sitting in the gutter. The 'song' is the section number."
+
+  :feather-CTA
+  "Submit/RSVP button shaped via clip-path:ellipse(64% 48%) with a feather-keel down the centre (linear-gradient hairline). Hover splays — clip-path widens to ellipse(80% 56%) over 220ms cubic-bezier(.2,.8,.2,1)."}
+
+ :real-world-use
+ "An event / movement / mass-action page. Real clients: protests, conservation rallies, AGM/founder-summit events, choir performances, dawn-chorus walks, environmental campaigns, anything where coordinated arrival is the point. Also viable as a portfolio where each item flies in."
+
+ :why-spec-not-built
+ "CSS Anchor Positioning is still uneven across browsers (Chrome 125+, Safari 26+, Firefox not shipping at time of writing). The V-formation discipline only earns its place when the page can use real anchors; the fixed-rotation fallback works but loses half the design's argument. Better to spec it richly here and build when Firefox lands anchor positioning, or build with a JS-driven anchor polyfill once a real event commissions the page."
+
+ :browser-gates
+ {:required    ["SVG <animateMotion>", "clip-path:ellipse"]
+  :progressive ["CSS Anchor Positioning (graceful fallback to fixed-rotation V)"
+                "View Timeline / scroll-driven animations (graceful fallback to static layered feathers)"]}}

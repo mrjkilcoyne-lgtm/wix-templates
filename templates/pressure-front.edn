@@ -1,0 +1,39 @@
+{:slug     "pressure-front"
+ :category "longread-journal"
+ :status   :built
+ :reference "Synoptic meteorology — pressure systems, frontal symbols, fractal cloud structure, isobars, chiaroscuro storm-light"
+ :title    "Pressure Front — a longread that arrives like weather"
+ :tagline  "Three pressure systems form the page: high (prelude), front (transition), low (storm), narrative (eye), coda (dissipation). Fractal turbulence is the texture."
+
+ :design-vocabulary
+ {:thesis      "The structure has natural drama because weather has natural drama. A page advances as a weather front: a calm prelude, a violent transition, the storm itself, narrative reflection, dissipation. SVG turbulence filters draw the cloud structure live."
+  :palette     {:gunmetal  "#1d242a — high-pressure sky"
+                :slate     "#2c3640"
+                :ochre     "#b88240 — golden-hour lower third"
+                :paper     "#efe6d4"
+                :charcoal  "#0f1216 — narrative-body ground"
+                :lightning "#e94aa1 — magenta accent for low-pressure / strikes"
+                :gold      "#f4c430 — high-pressure / CTA accent"}
+  :typography  {:serif "Newsreader — body text, drop-cap, headlines; opsz axis used (16..72)"
+                :sans  "Inter Tight — meta-strips, station readings, CTA"}}
+
+ :design-moves
+ {:turbulence-library "An inline <svg><defs> block declares four reusable filters: cloud-low (octaves 3, scale 30 — slow rolling cumulus), cloud-high (octaves 4, scale 48 — wispy cirrus), cloud-front (octaves 5, scale 36 — frontal turbulence), and lightning (high-frequency turbulence + colorMatrix to magenta). Each filter is referenced by URL (filter:url(#cloud-low)) — drawn once, used many times."
+  :high-pressure "Linear-gradient sky (gunmetal → ochre → bronze) with three radial-gradient cumulus highlights overlaid via a separate ::sky layer that gets filter:url(#cloud-low). Chiaroscuro layer adds a 800px-radius warm sun-shaft at upper right plus a charcoal shadow at the foot."
+  :low-pressure "Same architecture but darker linear-gradient (charcoal → slate → ochre → umber), filter:url(#cloud-high), and a chiaroscuro layer with mix-blend-mode:screen carrying a magenta-tinged 1200px sun-shaft and a 105deg conic light-ray."
+  :front "32vh transitional band painted as gradient from ochre to gunmetal. Front symbols drawn from CSS: warm-front semicircles (radial-gradient red dots tiled), cold-front triangles (linear-gradient diagonal halves clip-pathed), occluded variant alternates."
+  :isobar-spine "position:fixed full-viewport SVG with three curved <path>s — high (white, 18% opacity), core (gold dashed), low (lightning dashed) — running the page's height as the synoptic-chart spine."
+  :reading-block "<dl> with grid-template-columns:repeat(auto-fit,minmax(140px,1fr)). Used once mid-narrative for the storm-peak reading. Display values huge serif; labels tiny mono caps."
+  :strike-cta "Hover applies filter:url(#lightning) — the SVG turbulence flickers magenta over the button briefly. Background shifts gold→lightning. Reduced-motion suppresses the filter."}
+
+ :real-world-use "A process / journey / longread where the structure has natural drama. Real clients: narrative non-fiction publications, climate-and-environment editorial, policy white-papers that want to feel like weather not lectures, brand storytelling for outdoor-equipment makers, conservation organisations. Also viable for a once-quarterly paid newsletter where the issue itself is the artwork."
+
+ :anti-patterns
+ ["Do not sprinkle weather imagery — the turbulence filter IS the imagery."
+  "Do not interrupt the front sequence with sidebars — the page is one frontal passage."
+  "Do not loop the lightning — it strikes once on hover, then it is over."]
+
+ :browser-gates
+ {:required    ["SVG <filter> + feTurbulence + feDisplacementMap", "CSS multi-layer backgrounds"]
+  :progressive ["Without feTurbulence (very old browsers): the layered radial-gradients still produce a credible sky. The filter is enrichment, not foundation."
+                "@property --pressure declared but unused in styling here; reserved for future scroll-driven extensions."]}}

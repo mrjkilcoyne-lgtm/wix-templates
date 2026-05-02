@@ -1,79 +1,102 @@
 # Wix Template Library
 
-A small, opinionated library of **structurally distinct** HTML templates that
-drop into a Wix HTML embed. Generated from EDN data via a Babashka (Clojure)
-pipeline.
+> v2: outside the box. Painters and nature as design vocabulary.
 
-The point: eight templates, eight different shapes. Not eight palettes of one
-template.
+Seven landing-page artefacts, each driven by ONE conceptual reference.
+Four built to gallery-grade; three spec'd with full design vocabulary
+awaiting either browser support or real content.
 
-## Quick start
+| # | Slug | Reference | Status |
+|---|------|-----------|--------|
+| I | `composition-vii` | Kandinsky, *Composition VII* (1913) | built |
+| II | `seagram` | Rothko, *Seagram Murals* (1958–59) | built |
+| III | `compound-eye` | Insect compound eyes, beetle iridescence | built |
+| IV | `pressure-front` | Synoptic meteorology | built |
+| V | `lily-pond` | Monet, *Water Lilies* (1914–26) | spec |
+| VI | `factory-grid` | Warhol, *Marilyn* (1962) | spec |
+| VII | `murmuration` | Bird V-formations | spec |
+
+Each built artefact is a single self-contained HTML file under 25 KB
+(comfortably below the 100 KB ceiling), no JS frameworks, no external
+assets except Google Fonts.
+
+## Read first
+
+- [`STATUS.md`](STATUS.md) — total memory used, CSS techniques table,
+  browser-support gates, honest gaps.
+- [`MANIFEST.md`](MANIFEST.md) — catalogue.
+- [`out/index.html`](out/index.html) — open in a browser; click each card.
+- Per-template `out/<slug>/STATUS.md` — design moves, real-world use,
+  spec-vs-built gaps.
+- Per-template `templates/<slug>.edn` — palette, type, design moves,
+  anti-patterns, browser gates. Treat these as the canonical reference
+  documents for v2.
+
+## Quick start (just open them)
 
 ```bash
-# install babashka (once)
-# https://github.com/babashka/babashka#installation
-
-cd gen
-bb gen-all          # render every template under templates/ into out/
-bb gen-one --slug manifesto-spread
-bb manifest         # refresh MANIFEST.md
-bb preview          # serve out/ on http://localhost:8765
-bb clean            # wipe out/
+cd out/
+python3 -m http.server 8765
+# → http://localhost:8765
 ```
 
-The generator emits **self-contained HTML** with an inline `<style>` block.
-Drop it into Wix → Add → Embed → HTML iframe → Code mode. No build step on
-the Wix side. No external runtime.
+Or open `out/index.html` directly.
+
+## Drop into Wix
+
+Each `out/<slug>/index.html` is a self-contained HTML file. In Wix:
+**Add → Embed → HTML iframe → Code mode**, paste the file contents.
+No build step on the Wix side, no external runtime, no framework.
 
 ## Layout
 
 ```
 wix-templates/
-├── gen/                       # the generator
-│   ├── bb.edn                 # bb tasks
-│   ├── deps.edn               # deps (none yet, src-only)
-│   └── src/tardai/
-│       ├── core.clj           # entry: gen-all!, gen-one!, gen-manifest!
-│       ├── grammar.clj        # EDN loader + minimal validation
-│       ├── render.clj         # multimethod renderer (one defmethod per section type)
-│       ├── tokens.clj         # tiny CSS helpers — *no* shared design system
-│       └── types.clj          # docstring describing the grammar
-├── templates/                 # one EDN per template; human-edited
-│   ├── manifesto-spread.edn
-│   ├── landing-protocol.edn
-│   ├── data-room.edn
-│   ├── event-grid.edn
-│   ├── portfolio-shelf.edn
-│   ├── longread-journal.edn
-│   ├── policy-brief.edn
-│   └── console-card.edn
-├── out/                       # generated HTML (committed for convenience)
-├── _meta/
-│   ├── COORDINATION.md        # the standing rules; sovereign-ratified
-│   ├── STATUS.md              # honesty pass: built / spec / scaffold
-│   └── gaps.md                # what's missing, what didn't work
-└── MANIFEST.md                # auto-generated catalogue
+├── README.md                  # this file
+├── MANIFEST.md                # the catalogue
+├── STATUS.md                  # the honesty pass
+├── templates/                 # one EDN per reference (canonical design doc)
+│   ├── composition-vii.edn
+│   ├── seagram.edn
+│   ├── compound-eye.edn
+│   ├── pressure-front.edn
+│   ├── lily-pond.edn          (spec)
+│   ├── factory-grid.edn       (spec)
+│   └── murmuration.edn        (spec)
+├── out/                       # the artefacts
+│   ├── index.html             # gallery / linkroll
+│   ├── composition-vii/index.html + STATUS.md
+│   ├── seagram/index.html + STATUS.md
+│   ├── compound-eye/index.html + STATUS.md
+│   ├── pressure-front/index.html + STATUS.md
+│   ├── lily-pond/             (spec marker page + STATUS)
+│   ├── factory-grid/          (spec marker page + STATUS)
+│   └── murmuration/           (spec marker page + STATUS)
+├── gen/                       # Babashka pipeline (retained from v1)
+│   └── README.md              # see for v1 → v2 reasoning
+└── _meta/                     # COORDINATION rules
 ```
 
-## Why Babashka?
+## v1 → v2
 
-Sovereign ratified the language pick. Reasoning:
+v1 shipped eight slugs (`manifesto-spread`, `landing-protocol`,
+`data-room`, `event-grid`, `portfolio-shelf`, `longread-journal`,
+`policy-brief`, `console-card`). All were structurally distinct in DOM
+terms but lived in shared web-design vocabulary — "one template in eight
+palettes" failure mode.
 
-- structural variation across N templates is a **data-shape problem**;
-  Clojure with EDN is good at structural variation
-- Babashka has fast startup, no JVM warmup, runs as a script
-- output is plain HTML/CSS/JS that Wix accepts; the generator language is
-  invisible to the end user
+v2 replaces them entirely with seven references drawn from painting and
+nature. The Babashka pipeline at `gen/` is retained but no longer
+generates v2 artefacts (the v2 visual languages don't fit a common
+section-type renderer without flattening them back to web-skeleton). EDN
+files in `templates/` are now canonical *design reference documents* —
+palette, typography, design moves, anti-patterns. See `gen/README.md`.
 
 ## The hard rule
 
-> Structural variation is the test. If two templates can be made identical by
-> swapping fonts and colours, they are the same template.
+> Structural variation is the test. If the answer to "what's this
+> template?" is "modern web design" rather than "the Kandinsky one" /
+> "the Rothko one" / "the wing-formation one" — it doesn't ship.
 
-This lives in `_meta/COORDINATION.md` and is the first thing the manifest
-reminds you of. See `STATUS.md` for the honesty pass.
-
-## CI
-
-Optional GitHub Actions workflow at `.github/workflows/gen.yml` runs
-`bb gen-all` on push and commits regenerated `out/`.
+This lives in `_meta/COORDINATION.md`. v2 honours it. See `STATUS.md` for
+the honest assessment.

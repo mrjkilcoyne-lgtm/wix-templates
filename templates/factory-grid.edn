@@ -1,0 +1,58 @@
+{:slug     "factory-grid"
+ :category "repetition-catalogue"
+ :status   :spec
+ :reference "Andy Warhol — Marilyn Diptych (1962), Campbell's Soup Cans (1962), the Factory, mechanical reproduction, screen-print misregistration"
+ :title    "Factory Grid — a catalogue that embraces sameness"
+ :tagline  "Repetition as the design statement. 4×4 grid of identical product cards in deliberately divergent colourways. Half-tone dot patterns. Misregistered colour separation."
+
+ :design-vocabulary
+ {:thesis     "Sameness is the point. Don't disguise that ten products are 'the same idea in ten colours' — celebrate it. Mechanical reproduction. Pop palette. The Factory's confidence about its own format."
+  :palette
+  {:hot-pink   "#ff2d8a"
+   :electric-yellow "#ffe000"
+   :cyan       "#00b8e6"
+   :mint       "#9be6c4"
+   :coral      "#ff6a4a"
+   :magenta    "#c400a8"
+   :orange     "#ff9a1f"
+   :violet     "#7b3aa6"
+   :rule "Two colours per card: a flat ground and a misregistered overlay shifted 2px diagonally."}
+  :typography {:display "Archivo Black — block-set in solid colour fields"
+               :outline "Same face with -webkit-text-stroke + transparent fill — outlined headlines over coloured grounds"}}
+
+ :design-moves
+ {:halftone
+  "Background pattern via radial-gradient(circle at 50% 50%, var(--ink) 0 1.4px, transparent 1.5px) at background-size:6px 6px, applied with mix-blend-mode:multiply over the colour ground. Reads as screen-print dot, not as decorative texture."
+
+  :misregistered-overlay
+  "Each card has a ::before duplicate of its content offset translate(2px,2px), set in the overlay colour with mix-blend-mode:multiply. This is colour-separation misregistration as a design statement — never aligned, never apologised for."
+
+  :four-by-four
+  "CSS Grid grid-template-columns:repeat(4,1fr) (collapsing to repeat(2,1fr) below 720px). Sixteen identical cards. The same product, sixteen colourways, deliberately the same pose."
+
+  :hue-rotate-per-cell
+  "filter:hue-rotate() varied per cell via :nth-child(8n+N) selectors. The same SVG icon shifts hue across the grid — Marilyn's lips."
+
+  :outlined-typography
+  "Display headline set in transparent fill with -webkit-text-stroke:2px var(--ground). When the card-ground colour is dark, the stroke is white; when light, black. Type sits ON the colour, not in it."
+
+  :strip-banner
+  "Edge-to-edge ::before banner above the grid in flat hot-pink with the product name set 12vw, ARCHIVO BLACK, sitting on top of a 4px halftone dot field — looks like a screen-print poster header."
+
+  :CTA-block
+  "Single huge Add-to-bag button at the foot, dimensioned 100vw × 18vh, set in flat magenta with white outlined Archivo Black at 8vw. Clicks animate a violent flash filter:invert(1) saturate(2) for 80ms, then settle. The receipt arrives by email."}
+
+ :real-world-use
+ "A product catalogue that EMBRACES sameness. Real clients: drop-ship merch, indie record labels (one band, sixteen colours), zine publishers, sticker shops, on-demand print, fashion drops where the SKU IS the colour. Also viable for political-campaign merchandise where the discipline of repetition is the message."
+
+ :anti-patterns
+ ["Don't dress up the sameness as 'collection variety'. The repetition is the design."
+  "Don't smooth out the misregistration in production. The 2px offset is the artwork."
+  "Don't introduce 'special' cards in the grid. All sixteen are equal."]
+
+ :why-spec-not-built
+ "Warhol's discipline only earns its place when the underlying product range is real — sixteen fake cards is colour-swap-Warhol, the very failure mode this brief calls out. The vocabulary here is sufficient for the next session to build it once a real product range exists. Until then, building it would reproduce the original sin."
+
+ :browser-gates
+ {:required    ["CSS Grid", "mix-blend-mode", "filter:hue-rotate", "-webkit-text-stroke (Firefox uses text-stroke shorthand)"]
+  :progressive []}}

@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BACK / Wix Templates — v2: outside the box</title>
+<meta name="description" content="Seven landing-page artefacts, each driven by one conceptual reference: Kandinsky, Rothko, insects, weather, Monet, Warhol, birds.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bone:#f1ead6;
+    --ink:#0d0a08;
+    --rule:#0d0a0822;
+    --serif:'Spectral',Georgia,serif;
+    --mono:'JetBrains Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bone);color:var(--ink);font-family:var(--serif)}
+  body{
+    background:
+      radial-gradient(circle at 8% 12%,#f6f0dc 0%,transparent 32%),
+      radial-gradient(circle at 92% 88%,#ece2c6 0%,transparent 32%),
+      var(--bone);
+    min-height:100vh;
+  }
+  header{padding:8vh 6vw 4vh;border-bottom:2px solid var(--ink)}
+  header h1{font-weight:400;font-size:clamp(2rem,5vw,3.6rem);line-height:1.05;letter-spacing:-.005em;margin:0 0 .8rem;max-width:24ch}
+  header h1 em{color:#d8351a;font-style:italic}
+  header p{font-family:var(--mono);font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:#5a544c;margin:0 0 .4rem;max-width:64ch;line-height:1.6}
+  header .meta{display:flex;gap:1.6rem;flex-wrap:wrap;font-family:var(--mono);font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;margin-top:1.6rem;color:#5a544c}
+  header .meta b{color:var(--ink)}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1px;background:var(--ink);border-bottom:2px solid var(--ink)}
+
+  .card{background:var(--bone);padding:3rem 2rem;display:grid;grid-template-rows:auto auto auto 1fr auto;gap:.8rem;text-decoration:none;color:inherit;position:relative;overflow:hidden;transition:background .25s}
+  .card:hover, .card:focus-visible{background:#fff8e8;outline:none}
+  .card[data-status="spec"]{background:#ece2c6}
+  .card[data-status="spec"]:hover{background:#e0d4ae}
+
+  .card .swatch{display:block;width:100%;height:140px;margin-bottom:.6rem;position:relative;overflow:hidden}
+
+  .swatch--composition-vii{background:#f1ead6}
+  .swatch--composition-vii::before{content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(circle at 70% 40%, #f4c430 0 38px, transparent 40px),
+      radial-gradient(circle at 30% 65%, #e88aa3 0 24px, transparent 26px);
+  }
+  .swatch--composition-vii::after{content:"";position:absolute;left:48%;top:24%;width:40%;height:60%;background:#15366b;clip-path:polygon(50% 0,100% 100%,0 100%);transform:rotate(-8deg);mix-blend-mode:hard-light}
+
+  .swatch--seagram{
+    background:
+      linear-gradient(180deg,
+        #4a0d12 0%, #7a1620 33%,
+        #4a0d12 33%, #3e2106 66%, #7a4912 66%,
+        #320a0c 66%, #8a1414 100%);
+  }
+  .swatch--seagram::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 30% at 50% 50%,rgba(0,0,0,.3),transparent 80%);mix-blend-mode:multiply}
+
+  .swatch--compound-eye{background:#0c0a0d;display:grid;grid-template-columns:repeat(8,1fr);gap:1px;padding:8px}
+  .swatch--compound-eye span{background:conic-gradient(from 0deg,#0e3344,#1f6b48,#b08a2b,#6c1e4a,#2a1456,#c44824,#0e3344);clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);aspect-ratio:1/1.155}
+  .swatch--compound-eye span:nth-child(2n){--start:90deg;background:conic-gradient(from var(--start),#1f6b48,#b08a2b,#6c1e4a,#2a1456,#c44824,#0e3344,#1f6b48)}
+  .swatch--compound-eye span:nth-child(3n){--start:180deg;background:conic-gradient(from var(--start),#b08a2b,#6c1e4a,#2a1456,#c44824,#0e3344,#1f6b48,#b08a2b)}
+
+  .swatch--pressure-front{background:linear-gradient(180deg,#1d242a 0%,#2c3640 35%,#b88240 78%,#2a1808 100%)}
+  .swatch--pressure-front::before{content:"";position:absolute;left:0;right:0;top:50%;height:14px;background-image:radial-gradient(circle 6px at 12px 6px,#e94aa1 0 5px,transparent 6px);background-size:48px 14px;background-repeat:repeat-x}
+  .swatch--pressure-front::after{content:"";position:absolute;right:8%;top:14%;width:60px;height:60px;background:#f4c430;border-radius:50%;filter:blur(14px);opacity:.7}
+
+  .swatch--lily-pond{background:radial-gradient(ellipse 60% 40% at 30% 30%,#a890c8,#5b4a78 60%,#3d5a3e 100%);filter:saturate(.9) blur(.4px)}
+  .swatch--lily-pond::after{content:"";position:absolute;left:30%;top:40%;width:38%;height:30%;background:radial-gradient(ellipse,#e8c0d0,transparent 70%);mix-blend-mode:screen}
+
+  .swatch--factory-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr);gap:0;background:#0a0a0a}
+  .swatch--factory-grid span{display:block;background:var(--c)}
+  .swatch--factory-grid span:nth-child(1){--c:#ff2d8a}
+  .swatch--factory-grid span:nth-child(2){--c:#ffe000}
+  .swatch--factory-grid span:nth-child(3){--c:#00b8e6}
+  .swatch--factory-grid span:nth-child(4){--c:#ff6a4a}
+  .swatch--factory-grid span:nth-child(5){--c:#9be6c4}
+  .swatch--factory-grid span:nth-child(6){--c:#c400a8}
+  .swatch--factory-grid span:nth-child(7){--c:#ff9a1f}
+  .swatch--factory-grid span:nth-child(8){--c:#7b3aa6}
+
+  .swatch--murmuration{background:linear-gradient(180deg,#0a4d6e,#1f8a9e 60%,#2a6e3e 100%)}
+  .swatch--murmuration::before{content:"";position:absolute;left:18%;top:34%;width:6px;height:6px;background:#c8a14e;border-radius:50%;
+    box-shadow:48px 12px 0 #c8a14e, 92px 22px 0 #c8a14e, 138px 36px 0 #c8a14e, -38px -10px 0 #c8a14e}
+  .swatch--murmuration::after{content:"";position:absolute;right:14%;top:48%;width:80px;height:14px;background:linear-gradient(90deg,transparent,#f0d4a8,transparent);transform:rotate(-12deg);opacity:.6}
+
+  .num{font-family:var(--mono);font-size:.66rem;letter-spacing:.32em;text-transform:uppercase;color:#5a544c}
+  .num b{color:var(--ink)}
+  .name{font-family:var(--serif);font-weight:600;font-size:1.6rem;line-height:1.1;margin:0;letter-spacing:-.005em}
+  .ref{font-family:var(--serif);font-style:italic;font-size:.92rem;color:#5a544c;margin:0;line-height:1.4}
+  .desc{font-size:.95rem;line-height:1.5;color:#3a3530;margin:0}
+
+  .badge{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--mono);font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:#5a544c;border-top:1px solid var(--rule);padding-top:.8rem;justify-self:start}
+  .badge::before{content:"";width:8px;height:8px;border-radius:50%;background:#1f5d3a}
+  .card[data-status="spec"] .badge::before{background:#b88240}
+  .badge b{color:var(--ink)}
+
+  footer{padding:6vh 6vw;font-family:var(--mono);font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:#5a544c;display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:center}
+  footer a{color:var(--ink);text-decoration:none;border-bottom:1px solid transparent}
+  footer a:hover, footer a:focus-visible{border-bottom-color:#d8351a;outline:none}
+  footer .repo{font-family:var(--mono);font-size:.7rem}
+
+  :focus-visible{outline:2px solid #d8351a;outline-offset:3px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Seven landing-page artefacts, each driven by <em>one conceptual reference</em>.</h1>
+  <p>v2: outside the box. Painters and nature as design vocabulary, not theme.</p>
+  <div class="meta">
+    <span><b>Built</b> · 4</span>
+    <span><b>Spec</b> · 3</span>
+    <span><b>Stack</b> Vanilla CSS, SVG, no frameworks</span>
+    <span><b>Branch</b> Doctor</span>
+  </div>
+</header>
+
+<nav class="grid" aria-label="Templates">
+
+  <a class="card" data-status="built" href="composition-vii/">
+    <span class="swatch swatch--composition-vii" aria-hidden="true"></span>
+    <span class="num"><b>I</b> · Manifesto</span>
+    <h2 class="name">Composition VII</h2>
+    <p class="ref">— after Wassily Kandinsky (1913)</p>
+    <p class="desc">A manifesto in geometric force. Three movements. Animated conic-gradient orbit, hard-light triangles, score-marks as paragraph anchors.</p>
+    <span class="badge"><b>Built</b> · 19.4 KB</span>
+  </a>
+
+  <a class="card" data-status="built" href="seagram/">
+    <span class="swatch swatch--seagram" aria-hidden="true"></span>
+    <span class="num"><b>II</b> · High-conviction landing</span>
+    <h2 class="name">Seagram</h2>
+    <p class="ref">— after Mark Rothko (1958–59)</p>
+    <p class="desc">Three viewport-tall colour fields with edge bleed and breath. Almost no text. The offer is felt before it's read.</p>
+    <span class="badge"><b>Built</b> · 12.5 KB</span>
+  </a>
+
+  <a class="card" data-status="built" href="compound-eye/">
+    <span class="swatch swatch--compound-eye" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </span>
+    <span class="num"><b>III</b> · Specimen catalogue</span>
+    <h2 class="name">Compound Eye</h2>
+    <p class="ref">— after Buprestidae &amp; Chrysomelidae</p>
+    <p class="desc">Hex tessellation as primary structure. Iridescent conic-gradients on every facet. Sections as body segments.</p>
+    <span class="badge"><b>Built</b> · 22.0 KB</span>
+  </a>
+
+  <a class="card" data-status="built" href="pressure-front/">
+    <span class="swatch swatch--pressure-front" aria-hidden="true"></span>
+    <span class="num"><b>IV</b> · Longread</span>
+    <h2 class="name">Pressure Front</h2>
+    <p class="ref">— after synoptic meteorology</p>
+    <p class="desc">Five systems: high · front · low · narrative · coda. SVG turbulence filters draw the cloud structure live. Lightning on hover.</p>
+    <span class="badge"><b>Built</b> · 20.9 KB</span>
+  </a>
+
+  <a class="card" data-status="spec" href="lily-pond/">
+    <span class="swatch swatch--lily-pond" aria-hidden="true"></span>
+    <span class="num"><b>V</b> · Ambient portfolio</span>
+    <h2 class="name">Lily Pond</h2>
+    <p class="ref">— after Claude Monet (1914–26)</p>
+    <p class="desc">Dawn-violet, midday-emerald, dusk-coral. Same composition under three lights. View Transitions API, water-surface SVG filter.</p>
+    <span class="badge"><b>Spec</b> · awaits real portfolio</span>
+  </a>
+
+  <a class="card" data-status="spec" href="factory-grid/">
+    <span class="swatch swatch--factory-grid" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+    </span>
+    <span class="num"><b>VI</b> · Repetition catalogue</span>
+    <h2 class="name">Factory Grid</h2>
+    <p class="ref">— after Andy Warhol (1962)</p>
+    <p class="desc">4×4 grid of identical product cards in deliberately divergent colourways. Halftone dots. Misregistered colour separation.</p>
+    <span class="badge"><b>Spec</b> · awaits real product range</span>
+  </a>
+
+  <a class="card" data-status="spec" href="murmuration/">
+    <span class="swatch swatch--murmuration" aria-hidden="true"></span>
+    <span class="num"><b>VII</b> · Movement / event</span>
+    <h2 class="name">Murmuration</h2>
+    <p class="ref">— after V-formation flight</p>
+    <p class="desc">CSS Anchor Positioning for true reactive V-formation typography. Layered wing parallax. SVG flight paths.</p>
+    <span class="badge"><b>Spec</b> · awaits Firefox anchor support</span>
+  </a>
+
+</nav>
+
+<footer>
+  <span>v2 · 2026 · seven artefacts · four built · three honestly spec</span>
+  <span class="repo">Repo · <a href="https://github.com/mrjkilcoyne-lgtm/wix-templates">mrjkilcoyne-lgtm/wix-templates</a></span>
+</footer>
+
+</body>
+</html>

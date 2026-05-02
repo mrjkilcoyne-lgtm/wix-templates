@@ -1,0 +1,40 @@
+{:slug     "compound-eye"
+ :category "scientific-catalogue"
+ :status   :built
+ :reference "Insect morphology — compound eyes (ommatidia), beetle-shell iridescence (Buprestidae, Chrysomelidae), hex tessellation, body-segment phylogeny"
+ :title    "Compound Eye — a specimen catalogue rendered in beetle-shell"
+ :tagline  "Hex tessellation as primary structure. Iridescent gradients as the visual brand. Sections as body segments."
+
+ :design-vocabulary
+ {:thesis      "A page rendered in chitin. The hero is a literal compound eye — 56 hex facets each tinted with a different slice of beetle iridescence. Every section is a 'body segment' framed by a chitin border. The catalogue lives in the eye."
+  :palette     {:chitin   "#0c0a0d — substrate"
+                :shell-1  "#0e3344 — chrysochroa carapace teal"
+                :shell-2  "#1f6b48 — dorsal-ridge emerald"
+                :shell-3  "#b08a2b — scutellum gold"
+                :shell-4  "#6c1e4a — thoracic-underside magenta"
+                :shell-5  "#2a1456 — elytra-fringe indigo"
+                :shell-6  "#c44824 — abdominal-segment cinnabar"
+                :pupil    "#f4d35e — UI accent (the wet-eye highlight colour)"
+                :rule     "Six-stop conic-gradient cycles through all six shell colours; each cell offsets the start angle so the whole grid shimmers as a field."}
+  :typography  {:serif "Spectral — used for specimen names (italic, scientific) and section titles"
+                :mono  "JetBrains Mono — used for IDs, dates, segment numbers, all metadata. Keeps catalogue feel."}}
+
+ :design-moves
+ {:hex-cell    "clip-path:polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%) — pointy-top hex. Width auto-fills via grid-template-columns:repeat(auto-fill,minmax(74px,1fr))."
+  :tessellation "Every other column transform:translateY(40%) — produces real hex tessellation with no overlap and no gap."
+  :iridescence "@property --iridescence registered as <angle>. Each cell sets a different start angle (7n+1..7n+0). The conic-gradient uses var(--iridescence). Animated globally on the masthead crest only — animation:shimmer 14s linear infinite, --iridescence: 0deg→360deg."
+  :facet-highlight "Pseudo-element on each hex (::after) — small white radial-gradient at top-left simulating the wet-eye reflection point on a real lens."
+  :body-segments "Each section uses ::before and ::after stripes — radial-gradient circle 2px gold dots tiled at 14×6px — reading as the segmental ridge between body parts."
+  :stripe-dorsal "Animated linear-gradient running 90deg through all six shell colours, background-size:200%, animation 28s linear — the dorsal stripe of a beetle viewed from above."
+  :hover "On each hex: filter saturate(1.1)→1.6, brightness(.92)→1.1, transform translateY(-3%) scale(1.04). The lens 'comes into focus'."}
+
+ :real-world-use "A scientific instrument page / specimen catalogue / dataset dashboard. Real clients: natural-history publications, citizen-science projects, niche academic databases, equipment manufacturers in microscopy / spectrometry / entomology. Also viable for jewellery makers (oil-slick palettes), watchmakers, and any product where iridescence is the brand."
+
+ :anti-patterns
+ ["Don't use raster beetle photography — the CSS conic-gradients are the iridescence. Photos would compete with them."
+  "Don't drop the hex grid into a generic card layout — the tessellation IS the structure."
+  "Don't lower the saturation 'for taste' — chitin doesn't apologise."]
+
+ :browser-gates
+ {:required    ["CSS Grid auto-fill", "clip-path:polygon", "conic-gradient", "@property"]
+  :progressive ["@property fallback: without it, --iridescence stays at initial-value 0deg per cell, but the per-cell rule sets explicit angles so the field still varies. Animation on .crest stops; design intact."]}}

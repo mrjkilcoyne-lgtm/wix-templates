@@ -86,6 +86,43 @@
     box-shadow:48px 12px 0 #c8a14e, 92px 22px 0 #c8a14e, 138px 36px 0 #c8a14e, -38px -10px 0 #c8a14e}
   .swatch--murmuration::after{content:"";position:absolute;right:14%;top:48%;width:80px;height:14px;background:linear-gradient(90deg,transparent,#f0d4a8,transparent);transform:rotate(-12deg);opacity:.6}
 
+  /* ── v3 swatches ─────────────────────────────────────────────────── */
+  .swatch--broken-window{background:#efe9d8;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:14px}
+  .swatch--broken-window span{
+    background:linear-gradient(180deg,#1f4aa3 0%,#0f2456 100%);
+    position:relative;overflow:hidden;
+  }
+  .swatch--broken-window span::before{content:"";position:absolute;inset:18% 22%;background:#0c0a07;
+    clip-path:polygon(50% 0,80% 100%,20% 100%);}
+  .swatch--broken-window span:nth-child(2)::before{
+    clip-path:polygon(35% 0,65% 0,65% 100%,35% 100%);
+    border-radius:50%;
+  }
+
+  .swatch--fresco{background:#f4ecd8;position:relative}
+  .swatch--fresco::before{content:"W";position:absolute;left:14%;top:6%;
+    font-family:var(--serif);font-weight:500;font-size:84px;line-height:1;color:#a23a1f;
+  }
+  .swatch--fresco::after{content:"";position:absolute;right:10%;top:36%;width:36%;height:6%;
+    background:repeating-linear-gradient(transparent 0 1.4px,#1a1612 1.4px 1.6px,transparent 1.6px 4px);
+  }
+
+  .swatch--exhibition{background:#f6f3ec;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:12px;align-items:end}
+  .swatch--exhibition span{display:block;background:#fff;box-shadow:0 0 0 1px #1a161220, 0 6px 14px -10px #1a1612}
+  .swatch--exhibition span:nth-child(1){aspect-ratio:4/5;background:linear-gradient(180deg,#d3a153,#8a4f1b)}
+  .swatch--exhibition span:nth-child(2){aspect-ratio:1/1;background:repeating-linear-gradient(96deg,#2a2a2a 0 .8px,transparent .8px 3px),#f0ece0}
+  .swatch--exhibition span:nth-child(3){aspect-ratio:4/5;background:#fbf6e8;position:relative}
+  .swatch--exhibition span:nth-child(3)::before{content:"";position:absolute;inset:18%;background:#f0c14a}
+  .swatch--exhibition span:nth-child(3)::after{content:"";position:absolute;inset:30%;background:#a35e0a}
+  .swatch--exhibition span:nth-child(4){aspect-ratio:3/5;background:linear-gradient(180deg,#cad8e3 0%,#aec3d4 50%,#506075 100%)}
+
+  .swatch--folio{background:#fcf1e8;padding:14px;display:grid;grid-template-columns:1fr;gap:8px;align-content:start}
+  .swatch--folio::before{content:"The Folio.";display:block;text-align:center;font-family:var(--serif);font-weight:600;font-size:24px;color:#0e0a07;letter-spacing:-.02em}
+  .swatch--folio span{display:block;height:5px;background:#9a2620}
+  .swatch--folio span:nth-child(2){background:#0e0a07}
+  .swatch--folio span:nth-child(3){background:#c98a2a}
+  .swatch--folio::after{content:"";display:block;height:1px;background:#0e0a0728;margin-top:auto}
+
   .num{font-family:var(--mono);font-size:.66rem;letter-spacing:.32em;text-transform:uppercase;color:#5a544c}
   .num b{color:var(--ink)}
   .name{font-family:var(--serif);font-weight:600;font-size:1.6rem;line-height:1.1;margin:0;letter-spacing:-.005em}
@@ -108,10 +145,10 @@
 <body>
 
 <header>
-  <h1>Seven landing-page artefacts, each driven by <em>one conceptual reference</em>.</h1>
-  <p>v2: outside the box. Painters and nature as design vocabulary, not theme.</p>
+  <h1>Eleven landing-page artefacts, each driven by <em>one conceptual reference</em>.</h1>
+  <p>v2: painters and nature as design vocabulary. v3: real shipping app screens via Lazyweb research, taken further than the convention.</p>
   <div class="meta">
-    <span><b>Built</b> · 5</span>
+    <span><b>Built</b> · 9</span>
     <span><b>Spec</b> · 2</span>
     <span><b>Stack</b> Vanilla CSS, SVG, no frameworks</span>
     <span><b>Branch</b> Doctor</span>
@@ -190,10 +227,52 @@
     <span class="badge"><b>Built</b> · 32.6 KB · Chrome 125+</span>
   </a>
 
+  <a class="card" data-status="built" href="broken-window/">
+    <span class="swatch swatch--broken-window" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </span>
+    <span class="num"><b>VIII</b> · Error page · v3</span>
+    <h2 class="name">Broken Window</h2>
+    <p class="ref">— from real 404s (mojipop, blinkist, mint-mobile)</p>
+    <p class="desc">A 404 as hung painting. Three glyphs, fractured into shards via SVG clipPath; one shard slowly drifts away. Cobalt "outside" shows through the cracks. Cursor steers the wall light. Wall-label reframes Page Not Found as an exhibit.</p>
+    <span class="badge"><b>Built</b> · 19.4 KB</span>
+  </a>
+
+  <a class="card" data-status="built" href="fresco/">
+    <span class="swatch swatch--fresco" aria-hidden="true"></span>
+    <span class="num"><b>IX</b> · Manifesto · v3</span>
+    <h2 class="name">Fresco</h2>
+    <p class="ref">— from doji, are.na editorial; the typographic architecture of an illuminated page</p>
+    <p class="desc">A manifesto without imagery. Drop-cap initial in terracotta, hairline rules, Roman-numeral ordinatio, italic inscriptions. Marginalia notes anchored to phrases via CSS Anchor Positioning. The text is the picture.</p>
+    <span class="badge"><b>Built</b> · 17.0 KB</span>
+  </a>
+
+  <a class="card" data-status="built" href="exhibition/">
+    <span class="swatch swatch--exhibition" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </span>
+    <span class="num"><b>X</b> · Catalogue · v3</span>
+    <h2 class="name">Exhibition</h2>
+    <p class="ref">— from artsy "Understated"; museum wall-label conventions</p>
+    <p class="desc">A museum hang. Seven CSS-painted works on a horizontal sight-line via subgrid; each labelled in true museum wall-text typography (artist · italic title with year · accession number). Tap a work; an extended wall-label opens, anchored to the plate's right edge.</p>
+    <span class="badge"><b>Built</b> · 25.1 KB</span>
+  </a>
+
+  <a class="card" data-status="built" href="folio/">
+    <span class="swatch swatch--folio" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </span>
+    <span class="num"><b>XI</b> · Magazine · v3</span>
+    <h2 class="name">Folio</h2>
+    <p class="ref">— from Wired, Boston Globe, Financial Times life&amp;arts</p>
+    <p class="desc">A magazine that knows it's printed. Single centred column with running heads and Roman folio numbers in the rails; Fraunces variable axes give the masthead and drop-cap a letterpress over-inked weight. Press-bed colour bars; scroll-driven leaf reveals; back-page colophon.</p>
+    <span class="badge"><b>Built</b> · 21.5 KB</span>
+  </a>
+
 </nav>
 
 <footer>
-  <span>v2 · 2026 · seven artefacts · five built · two honestly spec</span>
+  <span>v2+v3 · 2026 · eleven artefacts · nine built · two honestly spec · v3 batch designed against real shipping app screens via Lazyweb</span>
   <span class="repo">Repo · <a href="https://github.com/mrjkilcoyne-lgtm/wix-templates">mrjkilcoyne-lgtm/wix-templates</a></span>
 </footer>
 

@@ -1,0 +1,59 @@
+{:slug     "broken-window"
+ :category "error-page"
+ :status   :built
+ :reference "404 pages from real shipping apps (mojipop, blinkist, mint-mobile, robinhood); the conceit treats the 404 as a hung painting whose window-pane has been physically broken; cobalt 'outside' shows through the cracks; cursor steers the rake light"
+ :title    "404 — the window is broken"
+ :tagline  "Three glyphs, one fracture, light caustics that follow the cursor. Honest about what happened."
+
+ :lazyweb-references
+ [{:companyName "mint-mobile"   :siteId 10035  :pageUrl "https://www.mintmobile.com/us/en/plans" :note "highest similarity (0.74) for 404; confirms the playful-but-restrained register is the live convention"}
+  {:companyName "mojipop"       :siteId 119943 :pageUrl "https://www.mojipop.com/us/en/exhibition.html" :note "chunky 3D cut-out 404 numerals, two-tone offset (purple/magenta/yellow); the numerals ARE the design surface"}
+  {:companyName "blinkist"      :siteId 750    :pageUrl "https://www.blinkist.com/us/en/content/business/plans" :note "Renaissance portrait full-bleed with overlaid wit; 404 can carry an art-history conceit"}
+  {:companyName "robinhood"     :siteId 1411   :pageUrl "https://robinhood.com/en-us/support/articles/new-rh-app-experience" :note "minimal Page Not Found + Go Home; one primary one secondary recovery action is the floor"}
+  {:companyName "robinhood-wallet" :siteId 18011 :pageUrl "https://robinhood.com/en-us/about/cash-management" :note "dark-mode 404 — confirms dark is a parallel convention not the default"}
+  {:companyName "appatient"     :siteId 5681   :pageUrl "https://www.modmed.com/us/en/specialties/orthopedics" :note "playful illustration + primary CTA; the pattern this template explicitly departs from"}
+  {:companyName "daily-wire"    :siteId 12376  :pageUrl "https://www.dailywire.com/us/en/dwtv" :note "custom 404 in editorial voice; closest neighbour"}
+  {:companyName "hackerrank"    :siteId 215003 :pageUrl "https://www.hackerrank.com/us/en/access-account" :note "dark-themed creative 404; the developer-tool register"}
+  {:companyName "perplexity"    :siteId 7247   :pageUrl "https://www.perplexity.ai/us/en/iphone" :note "minimal Return Home; the floor this template raises from"}
+  {:companyName "scoopz"        :siteId 17483  :pageUrl "https://thescoopz.com/en-us" :note "dark 404 with illustration-as-decoration; the failure mode"}]
+
+ :design-vocabulary
+ {:thesis "The 404 is a hung painting whose glass has been broken. The visitor sees the crack (real SVG geometry), the world outside (cobalt rectangle behind), and a wall label that reframes 'page not found' as an exhibit."
+  :palette {:bone "#efe9d8 (gallery wall)"
+            :ink  "#0c0a07 (frame, type)"
+            :outside "#1a3a8c (deep cobalt — the world through the crack)"
+            :outside-glow "#6f8fd6 (caustic bleed)"
+            :rule  "#0c0a0728 (hairline)"}
+  :typography {:serif "Cormorant Garamond — italic for the recovery h1"
+               :mono  "JetBrains Mono — small-caps wall labels and recovery copy"}
+  :proportion "Three glyphs share a 3-col grid spanning min(86vw, 1100px). Each glyph is aspect-ratio 3/4 (portrait). The wall label sits centred in 64ch below."}
+
+ :design-moves
+ {:fracture "Each digit is an SVG with three named clipPaths splitting it into shards along non-orthogonal lines. The shards are rendered as three copies of the same path, each clipped — the glyph remains continuous in form, fractured in surface."
+  :falling-shard "The bottom half of the 0 has class .shard-loose with @keyframes shard-fall — translating 0.6%/3%, rotating 1.4deg, slow alternate over 9s. Suggests the equator only just gave way."
+  :outside "A linearGradient cobalt rect sits behind every glyph, plus a radialGradient ellipse with mix-blend-mode:screen for caustic shimmer. Three different caustic delays so the lights don't sync."
+  :rake-light "Body background carries radial-gradient(circle at var(--light-x) var(--light-y), ...). A single rAF-throttled pointermove handler writes the two registered properties. Cursor IS the wall light."
+  :shudder "The .window grid carries @keyframes shudder — sub-degree four-step rotation cycle every 11s. Once a cycle the broken frame settles a little further, never returns to whole."
+  :wall-label "Below the painting: a dl with dt/dd grid (Object/Date/Medium/Provenance/Conservation) in mono small-caps. Style is true museum wall-label: ALL CAPS field labels in muted ink, value text in clean ink."}
+
+ :real-world-use "404 page for any site whose tone allows considered wit. Drop-in: replace wall-label dd strings and recovery h1+p+actions; keep the architecture."
+
+ :anti-patterns
+ ["No cartoon mascot. No 'Oops!' exclamation. No big illustration beside the numerals."
+  "No dropdown-of-recent-pages. The 404 is a moment of stillness, not a navigation surface."
+  "No autoplay sound, no GIF, no Lottie."
+  "No 'redirecting in 5 seconds...' theatre."]
+
+ :browser-gates
+ {:required  ["SVG <clipPath>", "mix-blend-mode", "radial-gradient with var()", "@property", "Pointer Events"]
+  :progressive ["color-mix(in oklab) — falls back to pure ink"
+                "@property — without it, light stays at 32%/18% default; cursor doesn't steer"]}
+
+ :prefers-reduced-motion
+ ["shudder animation suppressed"
+  "shard-loose freezes at start position"
+  "caustic ellipses freeze"
+  "cursor-driven light suppressed (handler not bound)"
+  "static composition still reads as intentional"]
+
+ :file-size {:html "19.4 KB" :external "Google Fonts only" :images "none" :js "18 lines vanilla"}}

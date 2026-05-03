@@ -1,15 +1,17 @@
-# Wix Templates — STATUS (v2)
+# Wix Templates — STATUS (v2 + v3)
 
 ## Headline
 
-Seven landing-page artefacts. **Five built** to gallery-grade; two honestly
+Eleven landing-page artefacts. **Nine built** to gallery-grade; two honestly
 marked `spec` because building them on synthetic content would reproduce
 the v1 failure mode (skeletons in shared web-design language).
 
-The brief was to replace v1's eight structurally-distinct-but-web-flavoured
-templates with seven (or fewer) deeply-designed pages, each driven by ONE
-conceptual reference outside the box. Total memory used: 5 of 7 references
-shipped at full conviction.
+v2 (Mar 2026): seven references from painting and nature; five built.
+v3 (May 2026, this batch): four templates designed against real shipping
+app screens via Lazyweb MCP research. **All four shipped.** Pricing pages,
+podcast pages, newsletter signups and personal portfolios were queried
+and rejected — their categories are monoculture and would have produced
+skeletons.
 
 ## Inventory
 
@@ -22,10 +24,12 @@ shipped at full conviction.
 | V | `lily-pond` | Monet, *Water Lilies* (1914–26) | spec | — | Ambient portfolio / archive |
 | VI | `factory-grid` | Warhol, *Marilyn / Soup Cans* (1962) | spec | — | Repetition catalogue |
 | VII | `murmuration` | Bird V-formations | **built** | 32.6 KB | Event / movement page (Chrome-native) |
+| VIII | `broken-window` | Real 404 pages (mojipop, blinkist) × 404-as-broken-painting | **built (v3)** | 19.4 KB | Error page (404) |
+| IX | `fresco` | doji.com/manifesto × illuminated-manuscript architecture | **built (v3)** | 17.0 KB | Manifesto / values / charter |
+| X | `exhibition` | artsy "Understated" × museum wall-label conventions | **built (v3)** | 25.1 KB | Catalogue / collection / serious portfolio |
+| XI | `folio` | Wired / FT life&arts × printed-journal architecture | **built (v3)** | 21.5 KB | Magazine / journal / literary review |
 
-Built total: **107.4 KB** of HTML across five artefacts. Each well below
-the 100 KB ceiling per template. Each self-contained; no external assets
-beyond Google Fonts.
+Built total v2: 107.4 KB across five artefacts. Built total v3: **82.9 KB across four artefacts**. Combined: 190.3 KB across nine artefacts. Each well below the 100 KB ceiling per template. Each self-contained; no external assets beyond Google Fonts.
 
 ## Why two are spec, not built
 
@@ -57,33 +61,42 @@ palette, type, filter chains, animation specs, anti-patterns.
 
 ## CSS techniques most heavily used
 
-Across the four built templates:
+Across the nine built templates (v2 + v3):
 
-| Technique | composition-vii | seagram | compound-eye | pressure-front | murmuration |
-|-----------|-----------------|---------|--------------|----------------|-------------|
-| `@property` registered custom properties | ✓ | — | ✓ | ✓ | ✓ (--plumage angle) |
-| `conic-gradient` | ✓ (sun) | — | ✓ (hex facets) | — | ✓ (masthead glyph) |
-| `mix-blend-mode` | ✓ | ✓ | — | ✓ | — |
-| `clip-path: polygon/ellipse` | ✓ (triangles) | — | ✓ (hex cells) | — | ✓ (feathers, CTA) |
-| Multi-layer radial-gradients | ✓ | ✓ | ✓ | ✓ | ✓ (dusk substrate) |
-| Inline SVG `<filter>` | — | — | — | ✓ | — |
-| SVG `<animateMotion>` along bezier | — | — | — | — | ✓ (3 birds) |
-| `backdrop-filter: blur` | — | — | — | ✓ | ✓ (between-pane strips) |
-| Custom focus rings | ✓ | ✓ | ✓ | ✓ | ✓ |
-| `prefers-reduced-motion` honoured | ✓ | ✓ | ✓ | ✓ | ✓ |
-| **CSS Anchor Positioning** | — | — | — | — | ✓ (V-formation) |
-| **Scroll-driven (View Timeline)** | — | — | — | — | ✓ (feather parallax) |
-| **`@container` queries** | — | — | — | — | ✓ (event grid) |
-| **`color-mix(in oklab)`** | — | — | — | — | ✓ (plumage shadow) |
-| **`text-wrap: balance/pretty`** | — | — | — | — | ✓ |
+| Technique | comp-vii | seagram | compound-eye | pressure-front | murmuration | broken-window | fresco | exhibition | folio |
+|-----------|-----------------|---------|--------------|----------------|-------------|---------------|--------|------------|-------|
+| `@property` registered custom properties | ✓ | — | ✓ | ✓ | ✓ | ✓ (light x/y, shake) | — | — | — |
+| `conic-gradient` | ✓ | — | ✓ | — | ✓ | — | — | ✓ (Kelly diagonal) | — |
+| `mix-blend-mode` | ✓ | ✓ | — | ✓ | — | ✓ (caustic, weave) | ✓ (pigment grain) | ✓ (plaster) | ✓ (paper grain) |
+| `clip-path: polygon/ellipse` | ✓ | — | ✓ | — | ✓ | ✓ (SVG fracture shards) | — | — | — |
+| Multi-layer radial-gradients | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ (cursor-driven wall light) | ✓ (fresco unevenness) | ✓ (overhead spotlights) | ✓ (paper warm corners) |
+| Inline SVG `<filter>` | — | — | — | ✓ | — | — | — | — | — |
+| SVG `<animateMotion>` along bezier | — | — | — | — | ✓ | — | — | — | — |
+| SVG `<clipPath>` for fracture geometry | — | — | — | — | — | ✓ (3 shards per glyph) | — | — | — |
+| `backdrop-filter: blur` | — | — | — | ✓ | ✓ | — | — | — | — |
+| Custom focus rings | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ (cobalt double) | ✓ (terra wax-seal) | ✓ (ink inset) | ✓ (press-red inset) |
+| `prefers-reduced-motion` honoured | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| **CSS Anchor Positioning** | — | — | — | — | ✓ (V-formation) | — | ✓ (marginalia rail) | ✓ (wall-label popovers) | — |
+| **Scroll-driven (View Timeline)** | — | — | — | — | ✓ (feather parallax) | — | — | — | ✓ (leaf reveals) |
+| **`@container` queries** | — | — | — | — | ✓ | — | — | — | — |
+| **`color-mix(in oklab)`** | — | — | — | — | ✓ | ✓ | ✓ | — | — |
+| **`text-wrap: balance/pretty`** | — | — | — | — | ✓ | ✓ | ✓ | ✓ | ✓ |
+| **Subgrid (`grid-template-rows: subgrid`)** | — | — | — | — | — | — | — | ✓ (sight-line align) | — |
+| **`initial-letter`** | — | — | — | — | — | — | ✓ (4-line drop) | — | ✓ (3-line drop) |
+| **Variable font axes** | — | — | — | — | — | — | — | — | ✓ (Fraunces opsz/SOFT/WONK) |
+| **`anchor-scope`** | — | — | — | — | — | — | ✓ | — | — |
+| **`hanging-punctuation`** (Safari only) | — | — | — | — | — | — | ✓ | — | — |
 
 ## Browser support gates
 
-The four original templates work in Chrome/Edge ≥ 110, Safari ≥ 16.4,
-Firefox ≥ 113. **Murmuration targets Chrome / Edge / Brave / Antigravity
-125+** with a graceful, honest fallback for other browsers (stacked
-trailing lines, no faked V; small recommendation note). Specific
-progressive-enhancement points:
+The original v2 templates work in Chrome/Edge ≥ 110, Safari ≥ 16.4,
+Firefox ≥ 113. **Murmuration, Fresco (marginalia), Exhibition (anchored
+popovers) and Folio (scroll-driven leaf reveals)** target Chrome / Edge
+/ Brave / Antigravity 115+ for full enrichment. Each has a documented,
+honest fallback (notes flow inline, popover positioned absolutely
+right-of-plate, leaves statically visible) — no template hides content
+as a side-effect of progressive enhancement, and no template fakes the
+enriched state. Specific progressive-enhancement points:
 
 - **`@property`** (Safari 16.4+, Chrome 85+, Firefox 128+): without it,
   custom properties fall back to their initial value and animations using
@@ -123,26 +136,54 @@ language localisation).
 > template. If two slugs can be made identical by swapping fonts and
 > colours, one of them needs to be redesigned.
 
-Honest assessment of v2: the five built templates pass the test. None
-can be made identical to another by font-and-colour swaps. Composition VII
-is geometric force; Seagram is colour field with one CTA; Compound Eye is
-hex tessellation in chitin; Pressure Front is fractal turbulence layered
-through synoptic meteorology; Murmuration is V-formation typography
-anchored by one lead element with bezier flight-paths overlaid. Each is
-unmistakably its reference.
+Honest assessment of v2 + v3: all nine built templates pass the test.
+None can be made identical to another by font-and-colour swaps.
+
+- **Composition VII** — geometric force, dynamic painted lines.
+- **Seagram** — three viewport-tall colour fields with edge bleed.
+- **Compound Eye** — hex tessellation in beetle chitin.
+- **Pressure Front** — fractal turbulence layered through synoptic meteorology.
+- **Murmuration** — V-formation typography anchored by one lead, bezier flight-paths overlaid.
+- **Broken Window** (v3) — three SVG-fractured glyphs, cobalt outside through cracks, cursor-steered wall light, museum wall-label.
+- **Fresco** (v3) — illuminated-page architecture: drop-cap initial, hairline rules, ordinatio, marginalia rail with anchored notes.
+- **Exhibition** (v3) — museum hang on a horizontal sight-line via subgrid, anchored wall-label popovers, seven structurally-different CSS-painted plates.
+- **Folio** (v3) — single-column letterpress journal with running heads, Roman folio numbers, plate-bars, drop-cap, scroll-driven leaf reveals.
+
+Each is unmistakably its reference. None reads as "modern web design with that flavour".
+
+## v3 distinctive moves (the further direction beyond the references)
+
+| Template | Reference convention | Further direction |
+|---|---|---|
+| `broken-window` | Playful 404 numerals + illustration | Numerals are *physically broken* (SVG clipPath shards), one shard slowly drifts away, cobalt "outside" shows through cracks, cursor steers the rake light |
+| `fresco` | Text-only manifesto in a centred column | Imports illuminated-manuscript apparatus: drop-cap, hairline rules, Roman ordinatio, italic inscriptions, marginalia anchored to phrases via CSS Anchor Positioning |
+| `exhibition` | Grid of paintings on white with captions | The hang sits on a horizontal sight-line via subgrid; captions ARE museum wall labels (italic artist · italic title with year · sans tabular accession); extended labels open as anchored popovers |
+| `folio` | Multi-column magazine masonry | Refuses the masonry. Single centred column flanked by running-head left and Roman folio number right; printed-journal apparatus everywhere; Fraunces variable axes for letterpress over-inked weight |
 
 ## Honest gaps
 
-1. **No backend integration in any template.** The Seagram CTA opens a
-   `mailto:`; the Compound Eye CTA opens a `mailto:`; the Pressure Front
-   CTA links to `#subscribe`. Real subscription / form handling is left
-   to the integrator.
-2. **All copy is example copy**, written in the voice the artefact would
-   want, but not factual. Specimen records in Compound Eye are real
-   European beetle species but the IDs and dates are illustrative. The
-   weather diary in Pressure Front is illustrative but plausible.
-3. **No analytics, no tracking, no cookies, no consent banners.** A
-   future integrator will need to add whatever they need; the templates
-   were left clean on purpose.
+1. **No backend integration in any template.** All CTAs open `mailto:`
+   or anchor to `#subscribe`. Real form handling is left to the
+   integrator.
+2. **All copy is example copy**, written in the voice each artefact
+   would want, but not factual. Specimen records in Compound Eye are
+   real European beetle species but IDs and dates are illustrative.
+   Weather diary in Pressure Front is illustrative. Wall-label medium
+   and accession numbers in Exhibition are formatted to museum
+   convention but invented. Magazine leaves in Folio are placeholder
+   editorial copy.
+3. **No analytics, no tracking, no cookies, no consent banners.** Left
+   clean on purpose.
 4. **Two references not built.** Lily Pond and Factory Grid — reasons
-   given above. The EDN files document what would be built.
+   given in v2 STATUS above. The EDN files document what would be built.
+5. **v3 templates contain no real images.** Exhibition's seven artworks
+   are CSS-painted plates honest about being placeholders. Broken
+   Window's "outside" cobalt is a flat gradient, not a painted sky.
+   Integrators replace plate backgrounds with real `background-image:
+   url(...)`.
+6. **`hanging-punctuation` in Fresco is Safari-only at present.** The
+   visual still works on Chrome/Firefox; Safari users get the optical
+   subtlety.
+7. **Drop-cap in Fresco and Folio uses CSS float fallback on
+   Chrome/Firefox** until they ship `initial-letter`. Slightly less
+   precise baseline than the spec'd version on Safari.

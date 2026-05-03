@@ -1,0 +1,66 @@
+{:slug     "folio"
+ :category "magazine-editorial"
+ :status   :built
+ :reference "Wired magazine homepage, Boston Globe magazine, FT life&arts (warm pink-cream paper feed); CNN Style; New Yorker covers grid. The shipped magazine-homepage convention — single-column rule-divided story rows — taken further with running heads, folio numbers, plate-bars, drop-caps, and Fraunces variable axes."
+ :title    "Folio — a magazine that knows it's printed"
+ :tagline  "A weekly leaf. Printed in pixels but laid out as if someone were going to fold it."
+
+ :lazyweb-references
+ [{:companyName "financial-times" :siteId 12163 :pageUrl "https://www.ft.com/life-arts" :note "warm pink-cream paper background. Visually inspected. The FT Pink is the right colour for 'magazine that knows it is printed'."}
+  {:companyName "wired"           :siteId 17880 :pageUrl "https://www.wired.com/magazine/" :note "single-column scrolling feed with rule-divided story rows. Visually inspected. Closest neighbour to this template's architecture."}
+  {:companyName "boston-globe"    :siteId 13547 :pageUrl "https://www.bostonglobe.com/magazine/" :note "lead-story + categorised-feed pattern; confirms lead-essay-then-rest-of-leaf rhythm"}
+  {:companyName "cnn"             :siteId 11816 :pageUrl "https://www.cnn.com/style" :note "magazine-style hero + grid below; the common case"}
+  {:companyName "la-times"        :siteId 13792 :pageUrl "https://www.latimes.com/lifestyle/image" :note "lifestyle/image grid — the failure mode (every story is a card, no hierarchy)"}
+  {:companyName "epoch-times"     :siteId 5395  :pageUrl "https://www.theepochtimes.com/bright/radiant-life" :note "lifestyle magazine with hero + sectioned content; confirms hero-then-leaves rhythm is universal"}
+  {:companyName "ssense"          :siteId nil   :pageUrl "https://www.ssense.com/" :note "magazine-style multi-col image-led editorial; high-fashion take this template explicitly does NOT emulate"}
+  {:companyName "scroll-in"       :siteId 65381 :pageUrl "https://scroll.in/magazine/" :note "art-focused homepage with hero + grid; confirms regional press uses same convention"}
+  {:companyName "are.na"          :siteId 14269 :pageUrl "https://www.are.na/" :note "editorial dated cards in grid; adjacent pattern, more curatorial than magazine"}
+  {:companyName "the-new-yorker"  :siteId nil   :pageUrl "https://www.newyorker.com/magazine" :note "covers grid; counter-reference for what a magazine homepage CAN be when not a feed"}]
+
+ :design-vocabulary
+ {:thesis "Refuse the masonry. Lay out each story as a leaf — single centred column with running head left, folio number right. The page is a folio, not a vending machine."
+  :palette {:paper "#fcf1e8 (FT pink-cream)"
+            :paper-shade "#f5e4d3"
+            :ink "#0e0a07"
+            :ink-soft "#3a3027"
+            :press "#9a2620 (press-red — kicker, drop-cap, plate-bars)"
+            :rule "#0e0a0728 (hairline)"
+            :hair "#0e0a0712 (almost-invisible)"}
+  :typography {:serif "Fraunces variable — masthead at opsz 144, SOFT 50, WONK 1; headlines at opsz 96, SOFT 60; body at opsz 14"
+               :sans  "Inter Tight — kicker, byline, navigation, press-mark"
+               :measure "78ch strict column"
+               :rule "text-wrap:balance on EVERY headline; text-wrap:pretty on every body para"}}
+
+ :design-moves
+ {:masthead "Centred Fraunces opsz 144 with .em italic press-red middle word; balanced strap below in italic serif; hairline-divided uppercase navigation. Volume + issue + price metadata top row."
+  :leaf-architecture "Each .leaf is a 4-col grid: [outer-l][col-l][col-r][outer-r] with column-gap:2rem. Running head sits in outer-l (right-aligned uppercase mono with hairline right-rule); folio number sits in outer-r (italic Roman numeral with old-style figures, hairline left-rule); body sits col-l..col-r."
+  :crown "Every story carries kicker (small-caps press-red) → headline (Fraunces variable, balanced) → byline (sans tabular date) → dek (italic standfirst). The crown IS the story's signature."
+  :drop-cap "First body paragraph of the lead essay carries ::first-letter with initial-letter:3 (where supported) or float fallback. Painted in press-red. Fraunces opsz 144 WONK 1."
+  :plate-bar "Optional 6px coloured bar above feature stories — press-red, ink, ochre, sea — like the inked register-mark a print press leaves. Visual signal of category without iconography."
+  :scroll-reveal "Each .leaf carries animation-timeline:view() with @keyframes leaf-arrive (translateY 14px → 0, opacity 0 → 1, range entry 0% cover 14%). Chrome-only; @supports-gated."
+  :press-mark "Foot of every leaf: filed-under metadata + 'Folio iii of vii' counter in mono small-caps. Closes each leaf the way a print folio closes."
+  :variable-font-axes "Fraunces opsz/SOFT/WONK axes used to give the masthead and drop-cap a slightly-distorted letterpress over-inked feel without using a separate display font."
+  :back-page "Footer is a colophon: italic serif lead + Editor/Composition/Subscribe/Archive dt-dd grid + 'FIN · Vol III · No 7 · 2026' end-mark."}
+
+ :real-world-use "Magazine, journal, literary review, internal newsletter treated as publication, an essay-blog with editorial pretensions. Drop-in: replace four leaves' content; the architecture handles whatever you put in."
+
+ :anti-patterns
+ ["No multi-column masonry. The whole point is the single column."
+  "No image-led card hero. The headline is the hero."
+  "No 'Subscribe to our newsletter!' modal."
+  "No infinite-scroll. Four leaves, then the back-page colophon."
+  "No related-stories sidebar; the leaf IS the story group."
+  "No social-share icon stack on every story."]
+
+ :browser-gates
+ {:required ["Fraunces variable font axes", "font-feature-settings", "multi-layer radial-gradient", "subgrid (degraded)"]
+  :progressive ["scroll-driven animations (animation-timeline:view()) — fallback: leaves are statically visible"
+                "initial-letter — fallback: CSS float drop-cap"
+                "text-wrap:balance/pretty — fallback: normal wrap"]}
+
+ :prefers-reduced-motion
+ ["leaf scroll-reveal suppressed (statically visible from start)"
+  "headline link underline-grow forced to end state (visible immediately)"
+  "all transitions static"]
+
+ :file-size {:html "21.0 KB" :external "Google Fonts only" :images "none" :js "none"}}

@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fresco — a manifesto in plaster, hairline, and one initial</title>
+<meta name="description" content="A typographic manifesto page. No imagery. Drop-cap initial, hairline rules, marginalia anchored to phrases. The text is the picture.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ── conceit ──────────────────────────────────────────────────────────
+     A page that earns its place by refusing imagery. The reference is
+     `doji.com/manifesto` — a single column of serif paragraphs, sparse
+     navigation, no pictures — taken further by borrowing the typographic
+     architecture of an illuminated page: a true drop-cap initial that
+     spans four lines, hanging punctuation, a marginalia rail that
+     anchors notes to the phrases they comment on, hairline rules that
+     belong to the column.
+
+     The "fresco" framing: plaster ground (cream paper), one terracotta
+     accent (the initial and rules and footnote arrows). Nothing else.
+  */
+  :root{
+    --plaster:#f4ecd8;
+    --plaster-shade:#e6dcc4;
+    --ink:#1a1612;
+    --rule:#1a161220;
+    --terra:#a23a1f;          /* the painted earth */
+    --terra-deep:#6e2614;
+    --serif:'EB Garamond', Georgia, serif;
+    --mono:'JetBrains Mono', ui-monospace, monospace;
+
+    --measure:60ch;           /* the column width — strict */
+    --margin:22ch;            /* the marginalia rail */
+  }
+
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--plaster);color:var(--ink);font-family:var(--serif);min-height:100vh}
+  body{
+    background:
+      /* fresco ground — uneven, the way damp plaster takes pigment */
+      radial-gradient(ellipse 80% 60% at 30% 20%,  #f8f1de 0%, transparent 55%),
+      radial-gradient(ellipse 70% 50% at 80% 80%,  #ece2c4 0%, transparent 55%),
+      var(--plaster);
+    background-attachment:fixed;
+  }
+  body::before{
+    /* faint pigment grain */
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      repeating-linear-gradient(7deg,  rgba(26,22,18,.03) 0 1px, transparent 1px 5px),
+      repeating-linear-gradient(-83deg, rgba(26,22,18,.025) 0 1px, transparent 1px 6px);
+    mix-blend-mode:multiply;
+  }
+
+  /* ── frame: chapel-narrow ───────────────────────────────────────────── */
+  .vault{
+    position:relative;z-index:1;
+    max-width:1180px;margin:0 auto;
+    padding:6vh 6vw 8vh;
+  }
+
+  /* ── running head & folio ───────────────────────────────────────────── */
+  header.colophon{
+    display:grid;grid-template-columns:1fr auto 1fr;
+    align-items:baseline;gap:2rem;
+    padding-bottom:2rem;
+    border-bottom:1px solid var(--terra);
+    font-family:var(--mono);font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--terra-deep);
+  }
+  header.colophon .center{text-align:center;color:var(--ink);font-weight:500}
+  header.colophon .right{text-align:right}
+
+  /* the title page */
+  .title{
+    text-align:center;
+    padding:7vh 0 5vh;
+    border-bottom:1px solid var(--rule);
+  }
+  .title .leading{
+    font-family:var(--mono);font-size:.66rem;letter-spacing:.36em;text-transform:uppercase;color:var(--terra-deep);
+    margin:0 0 1.6rem;
+  }
+  .title h1{
+    font-family:var(--serif);font-style:italic;font-weight:400;
+    font-size:clamp(2.4rem, 6.5vw, 5.4rem);
+    line-height:.96;letter-spacing:-.012em;text-wrap:balance;
+    margin:0 auto;max-width:18ch;color:var(--ink);
+    /* hanging-punctuation when supported (Safari only at present) — but
+       the visual is intentional even without it */
+    hanging-punctuation: first last;
+  }
+  .title h1 em{ color:var(--terra); font-style:italic; }
+  .title .tagline{
+    font-family:var(--serif);font-style:italic;font-weight:400;
+    font-size:1.15rem;line-height:1.5;color:#3a3027;
+    margin:1.6rem auto 0;max-width:46ch;text-wrap:balance;
+  }
+
+  /* ── the body: column + marginalia rail ──────────────────────────────
+     The column is centred at --measure. On wide screens the marginalia
+     rail sits to the right of the column and notes anchor to the phrases
+     they belong to via CSS Anchor Positioning.
+  */
+  article.body{
+    display:grid;
+    grid-template-columns:
+      [col-start] minmax(0, var(--measure))
+      [margin-start] minmax(0, var(--margin))
+      [margin-end];
+    column-gap:3rem;
+    justify-content:center;
+    margin-top:5vh;
+    position:relative;
+    /* register an anchor scope so position-anchor lookups resolve here */
+    anchor-scope: --note-1, --note-2, --note-3, --note-4;
+  }
+  article.body > *{ grid-column: col-start / margin-start; }
+
+  /* ── the drop-cap initial ────────────────────────────────────────────
+     Real `initial-letter` where supported; CSS-float fallback otherwise.
+     The initial is painted in terracotta — the only colour in the type. */
+  .opening{
+    margin:0;
+    font-size:1.18rem;line-height:1.65;text-wrap:pretty;
+    color:var(--ink);
+  }
+  .opening::first-letter{
+    font-family:var(--serif);font-weight:500;font-style:normal;
+    color:var(--terra);
+    font-size:6.4rem;
+    line-height:1;
+    float:left;
+    padding:.4rem .6rem .2rem 0;
+    margin-right:.2rem;
+    margin-top:.1rem;
+    /* baselines are tricky — the terra letter sits in a tiny well */
+  }
+  /* honest progressive enhancement */
+  @supports (initial-letter: 4){
+    .opening::first-letter{
+      float:none;padding:0;margin-right:.4rem;margin-top:0;
+      initial-letter: 4;
+      -webkit-initial-letter: 4;
+      font-size:inherit; /* initial-letter sets the size */
+    }
+  }
+
+  /* paragraphs */
+  article.body p{
+    margin:1.4rem 0;
+    font-size:1.04rem;line-height:1.7;text-wrap:pretty;
+  }
+  article.body p.lede{
+    font-size:1.16rem;font-style:italic;
+  }
+
+  /* a small-caps catchword */
+  .catch{
+    font-variant-caps: all-small-caps;
+    letter-spacing:.12em;
+    color:var(--terra-deep);
+  }
+
+  /* a phrase that is ANCHORED to a note in the margin */
+  .anchor{
+    background:linear-gradient(transparent 60%, color-mix(in oklab, var(--terra) 18%, transparent 82%) 60% 88%, transparent 88%);
+    cursor:help;
+    text-decoration:none;
+    color:inherit;
+  }
+  /* the anchor names — only meaningful where Anchor Positioning works.
+     Inline elements work as anchors per the spec but layout boxes can be
+     fragmented across lines; we keep them inline so wrapping is natural. */
+  .a-1 { anchor-name: --note-1; }
+  .a-2 { anchor-name: --note-2; }
+  .a-3 { anchor-name: --note-3; }
+  .a-4 { anchor-name: --note-4; }
+
+  /* the marginalia themselves — they LIVE in the right column conceptually
+     but are positioned via anchor() to sit beside their phrase */
+  aside.note{
+    grid-column: margin-start / margin-end;
+    font-family:var(--mono);
+    font-size:.7rem;line-height:1.55;letter-spacing:.02em;color:#5a4a3a;
+    border-left:1px solid var(--terra);
+    padding:.2rem 0 .2rem .9rem;
+    max-width:24ch;
+  }
+  aside.note .marker{
+    display:block;
+    color:var(--terra);font-weight:500;letter-spacing:.18em;text-transform:uppercase;
+    font-size:.6rem;margin-bottom:.3rem;
+  }
+
+  /* if the browser supports Anchor Positioning, lift each note out of
+     normal flow and hang it at the anchored phrase's baseline.
+     Each note declares both its position-anchor (which named anchor to
+     follow) and uses anchor(right)/anchor(top) — anchor() resolves
+     against the position-anchor declared on the same element. */
+  @supports (anchor-name: --x){
+    aside.note{
+      position:absolute;
+      /* x: pin to the column-right edge (the start of the margin rail).
+         article.body is centred (justify-content:center) and as wide as
+         var(--measure) + 3rem + var(--margin), so the column's right
+         edge is at: 50% + (col+gap+margin)/2 - (gap+margin) — i.e.
+         50% + (col - gap - margin)/2. We just compute it directly. */
+      left: calc(50% + (var(--measure) / 2) + 3rem);
+      top:  anchor(top);
+      right: auto;
+      margin: 0;
+      transform: translateY(-.15em);
+      width: var(--margin);
+      max-width: var(--margin);
+    }
+    aside.note-1 { position-anchor: --note-1; }
+    aside.note-2 { position-anchor: --note-2; }
+    aside.note-3 { position-anchor: --note-3; }
+    aside.note-4 { position-anchor: --note-4; }
+  }
+
+  /* ── inscriptions: the small ruled block-quotes ────────────────────── */
+  blockquote.inscription{
+    margin:3rem 0;
+    padding:1.6rem 0;
+    border-top:1px solid var(--terra);
+    border-bottom:1px solid var(--terra);
+    font-family:var(--serif);font-style:italic;font-weight:400;
+    font-size:1.4rem;line-height:1.4;
+    color:var(--ink);text-align:center;text-wrap:balance;
+  }
+  blockquote.inscription .attribution{
+    display:block;
+    font-family:var(--mono);font-style:normal;
+    font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;
+    color:var(--terra-deep);
+    margin-top:1rem;
+  }
+
+  /* ── ordinatio: a small numbered list, hanging-numbers ──────────────── */
+  ol.ordinatio{
+    list-style:none;padding:0;margin:2rem 0;
+    counter-reset:o;
+    display:grid;gap:1rem;
+  }
+  ol.ordinatio li{
+    counter-increment:o;
+    display:grid;grid-template-columns:3.6ch 1fr;column-gap:1.4rem;
+    font-size:1rem;line-height:1.65;
+  }
+  ol.ordinatio li::before{
+    content:counter(o, upper-roman) ".";
+    font-family:var(--serif);font-style:italic;
+    color:var(--terra);
+    text-align:right;
+    font-feature-settings:"onum";
+  }
+
+  /* ── the explicit (closing) ──────────────────────────────────────────── */
+  .explicit{
+    margin-top:6vh;
+    padding-top:2rem;
+    border-top:1px solid var(--terra);
+    text-align:center;
+  }
+  .explicit p{
+    font-family:var(--serif);font-style:italic;
+    font-size:1.1rem;color:#3a3027;
+    margin:0 0 1.6rem;
+  }
+
+  /* the colophon button — bordered like a wax seal */
+  .seal{
+    display:inline-flex;align-items:center;gap:.7rem;
+    padding:.8rem 1.4rem;
+    font-family:var(--mono);font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;
+    color:var(--plaster);background:var(--terra);
+    border:1px solid var(--terra-deep);
+    text-decoration:none;
+    transition:background .12s, transform .12s, box-shadow .15s;
+  }
+  .seal:hover, .seal:focus-visible{
+    background:var(--terra-deep);outline:none;
+    transform:translateY(-1px);
+    box-shadow:0 6px 16px -10px var(--terra-deep);
+  }
+  .seal:focus-visible{
+    box-shadow:0 0 0 3px var(--plaster), 0 0 0 5px var(--terra);
+  }
+
+  /* ── footer folio ─────────────────────────────────────────────────────── */
+  footer.folio{
+    margin-top:8vh;
+    border-top:1px solid var(--rule);
+    padding-top:1.6rem;
+    display:grid;grid-template-columns:1fr auto 1fr;
+    align-items:baseline;gap:1.6rem;
+    font-family:var(--mono);font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--terra-deep);
+  }
+  footer.folio .center{color:var(--ink);font-weight:500;text-align:center}
+  footer.folio .right{text-align:right}
+
+  /* ── narrow screens: marginalia inline, drop-cap smaller ─────────────── */
+  @media (max-width: 880px){
+    article.body{
+      grid-template-columns: minmax(0, var(--measure));
+    }
+    article.body > *{ grid-column: 1 / -1; }
+    aside.note{
+      grid-column: 1 / -1;
+      max-width:none;
+      border-left:1px solid var(--terra);
+      margin:1rem 0 1.4rem 1.4rem;
+    }
+    @supports (anchor-name: --x){
+      aside.note{ position:static; margin:1rem 0 1.4rem 1.4rem; transform:none; }
+    }
+  }
+
+  /* ── reduced motion: no animations to disable, but the seal hover
+         transform is courtesy ────────────────────────────────────────── */
+  @media (prefers-reduced-motion: reduce){
+    .seal{ transition:none }
+    .seal:hover, .seal:focus-visible{ transform:none }
+  }
+</style>
+</head>
+<body>
+
+<div class="vault">
+
+  <header class="colophon">
+    <span>FOLIO 1</span>
+    <span class="center">FRESCO</span>
+    <span class="right">RECTO</span>
+  </header>
+
+  <section class="title" role="banner">
+    <p class="leading">A manifesto · in plaster · in one column</p>
+    <h1>What we believe, <em>and how we mean it.</em></h1>
+    <p class="tagline">
+      A page without pictures, on the principle that the text should be allowed to be the picture.
+    </p>
+  </section>
+
+  <article class="body" aria-label="manifesto body">
+
+    <p class="opening">
+      <!-- placeholder copy: integrator should rewrite. The voice is what matters: declarative, plural, concrete.
+           Drop-cap rendered via initial-letter (preferred) or CSS float fallback. -->
+      <span class="catch">We hold</span> that a page is a public room. The walls are
+      the margins. The light is the contrast. The furniture is the type.
+      A room laid out without conviction <a class="anchor a-1" href="#note-1">teaches its visitors that no one lives here</a>
+      — and so we lay this room out as if we lived in it.
+    </p>
+
+    <aside class="note note-1" id="note-1" role="note">
+      <span class="marker">Note I — on rooms</span>
+      The opposite move (a "design system" without a designer) furnishes its rooms
+      from a catalogue and wonders why nobody stays.
+    </aside>
+
+    <p class="lede">
+      We are not in the business of pretending. The work is hard; we will say
+      so. The work is good; we will not embarrass it by overclaiming.
+    </p>
+
+    <blockquote class="inscription">
+      The opposite of beautiful is not ugly.<br>It is unconsidered.
+      <span class="attribution">— Wall, 2026</span>
+    </blockquote>
+
+    <p>
+      Three convictions follow. They are not the whole of what we believe; they
+      are <a class="anchor a-2" href="#note-2">the three we keep returning to</a> when we have to choose.
+    </p>
+
+    <aside class="note note-2" id="note-2" role="note">
+      <span class="marker">Note II — on choosing</span>
+      A manifesto with thirty bullet points is a list. A manifesto with three is
+      an argument.
+    </aside>
+
+    <ol class="ordinatio">
+      <li><span><strong>Honesty above polish.</strong> Better a finished sentence than a polished one. We will not dress scaffolding as architecture.</span></li>
+      <li><span><strong>The user is never wrong.</strong> If they took the wrong path, we built the wrong sign. We rebuild the sign.</span></li>
+      <li><span><strong>One page, one argument.</strong> Pages that try to do everything succeed at nothing. We choose, and we accept what choosing costs us.</span></li>
+    </ol>
+
+    <p>
+      <span class="catch">We are aware</span> that <a class="anchor a-3" href="#note-3">manifestos age badly</a> when they
+      mistake their own taste for principle. So we date this one, sign it, and
+      promise to revise it when we change our minds — which we will, because
+      anyone who refuses to is no longer thinking.
+    </p>
+
+    <aside class="note note-3" id="note-3" role="note">
+      <span class="marker">Note III — on dating</span>
+      The 1909 Futurist Manifesto is famous for its energy and infamous for what
+      it later endorsed. Date your beliefs.
+    </aside>
+
+    <p>
+      We will not say "we are different." Anyone who has to say it is bluffing.
+      We will instead say what we will and will not do, in concrete terms, and
+      let the difference be <a class="anchor a-4" href="#note-4">visible in the doing</a>.
+    </p>
+
+    <aside class="note note-4" id="note-4" role="note">
+      <span class="marker">Note IV — on doing</span>
+      The shortest distance between intention and credibility is a shipped piece
+      of work that does what was claimed for it.
+    </aside>
+
+    <blockquote class="inscription">
+      A manifesto is a promise. A promise is paid in full or it is broken; there is no third state.
+    </blockquote>
+
+  </article>
+
+  <section class="explicit">
+    <p>If you find that we have not held to this — write, and we will publish what you said, and what we did about it.</p>
+    <a class="seal" href="mailto:hello@example.com?subject=A%20note%20on%20your%20manifesto">
+      Write to us
+    </a>
+  </section>
+
+  <footer class="folio">
+    <span>SIGNED · <strong>2026</strong></span>
+    <span class="center">FRESCO · A MANIFESTO IN ONE COLUMN</span>
+    <span class="right">FOLIO 1 — VERSO</span>
+  </footer>
+
+</div>
+
+</body>
+</html>

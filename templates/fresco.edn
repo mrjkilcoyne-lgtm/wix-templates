@@ -1,0 +1,60 @@
+{:slug     "fresco"
+ :category "manifesto"
+ :status   :built
+ :reference "doji.com/manifesto (text-only manifesto, sparse nav, narrow centred column) crossed with the typographic architecture of medieval illuminated pages — drop-cap initials, marginalia rail, hairline rules, ordinatio numbers, inscriptions"
+ :title    "Fresco — a manifesto in plaster, hairline, and one initial"
+ :tagline  "A page without pictures, on the principle that the text should be allowed to be the picture."
+
+ :lazyweb-references
+ [{:companyName "doji"  :siteId 18581 :pageUrl "https://www.doji.com/manifesto" :note "the strongest reference — proves a manifesto can be all-text, narrow centred column, sparse nav, no images. Visually inspected."}
+  {:companyName "opal"  :siteId 10108 :pageUrl "https://www.opal.so/tags/manifesto" :note "the failure mode (manifesto-as-grid-of-cards) this template explicitly refuses"}
+  {:companyName "are.na" :siteId 14297 :pageUrl "https://www.are.na/editorial/make-me-your-manifesto" :note "long-form scrollable essay with embedded images; confirms measure-restricted column + clean type hierarchy is the baseline"}
+  {:companyName "dogtopia" :siteId 17400 :pageUrl "https://www.dogtopia.com/philosophy/" :note "mission statement page with hero image + body — the COMMON case the template departs from"}
+  {:companyName "canva" :siteId 6994 :pageUrl "https://www.canva.com/templates/" :note "counter-evidence: marketplace-of-templates approach to 'manifesto'"}
+  {:companyName "mymind" :siteId 17627 :pageUrl "https://mymind.com/" :note "even calm tools default to imagery; helps locate where this template sits (further than calm)"}
+  {:companyName "robinhood-wallet" :siteId 18011 :pageUrl "https://robinhood.com/en-us/about" :note "values-cards-grid manifesto pattern this template refuses"}
+  {:companyName "paul-lapkin" :siteId 180485 :pageUrl "https://designedbypaul.com/" :note "Pain & Gain bold-statement page; bold-minimal pages are real shipping pattern"}]
+
+ :design-vocabulary
+ {:thesis "The text is the picture. The page borrows the architecture of an illuminated manuscript: drop-cap initial, hairline rules, marginalia rail with notes anchored to phrases, italic block-quoted inscriptions, Roman-numeral ordinatio."
+  :palette {:plaster "#f4ecd8 (fresco ground)"
+            :plaster-shade "#e6dcc4"
+            :ink "#1a1612"
+            :terra "#a23a1f (the painted earth — the only colour ink in the body)"
+            :terra-deep "#6e2614 (rules, drop-cap)"
+            :rule "#1a161220 (hairline)"}
+  :typography {:serif "EB Garamond — body, drop-cap, inscriptions, ordinatio numerals"
+               :mono  "JetBrains Mono — running heads, marginalia notes, kicker"
+               :measure "62ch strict on column"
+               :margin  "18ch marginalia rail (collapses to inline below 880px)"}}
+
+ :design-moves
+ {:drop-cap "::first-letter on .opening uses initial-letter:4 (where supported) for true four-line inset; CSS float fallback (6.4rem floated capital, padding-right) on Chrome/Firefox until they ship initial-letter. Painted in terracotta — the only ink-colour event in the body."
+  :marginalia-rail "Right-column rail (18ch wide). Each note is an <aside class='note note-N'> with anchor-name --note-N referenced from <a class='anchor a-N'> in the body. position-anchor + anchor() lifts the note out of flow, snaps it to the anchored phrase's right baseline. @supports gate; on unsupported browsers notes flow inline below the phrase with the same hairline left-rule."
+  :catchword "<span class='catch'> applies font-variant-caps:all-small-caps + .12em letter-spacing in terra-deep — the medieval catchword convention without the period decoration."
+  :inscription "blockquote.inscription has 1px terra rules top+bottom, italic centred serif at 1.4rem, attribution in mono small-caps. Reads as a stone inscription set into the column."
+  :ordinatio "ol.ordinatio uses counter() in upper-roman, italic terracotta, hanging in a 3.6ch column. font-feature-settings:onum for old-style figures."
+  :hanging-punctuation "h1 carries hanging-punctuation:first last (Safari only at present). Visual still works without it."
+  :seal "CTA is a wax-seal-style block: 1.4rem padding, terracotta bg, mono small-caps text in plaster, .15s box-shadow on focus-visible giving a double ring (plaster + terracotta)."}
+
+ :real-world-use "Manifesto / values page / public letter / charter / founding document / long apology / About page for organisations whose register is editorial-serious. Drop-in: rewrite the prose; keep the architecture."
+
+ :anti-patterns
+ ["No imagery. None. The drop-cap is the only ornament."
+  "No three-column-of-values feature grid."
+  "No CEO headshot, no team grid, no press logos."
+  "No video, no autoplay, no parallax."
+  "No 'Apply now' or 'Get a demo' CTA — the seal is for writing-back-to-us."]
+
+ :browser-gates
+ {:required ["multi-layer radial-gradient", "mix-blend-mode", "font-feature-settings", "text-wrap (degraded)"]
+  :progressive ["CSS Anchor Positioning — without it, marginalia flow inline (honest fallback)"
+                "initial-letter — without it, CSS float drop-cap"
+                "hanging-punctuation — Safari-only; visual still works"
+                "color-mix() — without it, anchored-phrase highlight uses static terracotta"]}
+
+ :prefers-reduced-motion
+ ["seal hover transform suppressed (still highlights via colour change)"
+  "no other keyframes used; nothing else to suppress"]
+
+ :file-size {:html "16.1 KB" :external "Google Fonts only" :images "none" :js "none"}}

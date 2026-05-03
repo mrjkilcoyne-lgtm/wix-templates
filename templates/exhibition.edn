@@ -1,0 +1,60 @@
+{:slug     "exhibition"
+ :category "catalogue"
+ :status   :built
+ :reference "artsy.net/collection/understated (perfectly aligned grid of paintings on white wall, museum captions); museum wall-label typography (Tate, MoMA, Whitney conventions); the museum hang as a horizontal sight-line, not a brick layout"
+ :title    "Exhibition — wall labels and a single sight-line"
+ :tagline  "A museum-grade catalogue. Works are hung on a sight-line; each piece carries a true wall label; details popovers anchor to the work itself."
+
+ :lazyweb-references
+ [{:companyName "artsy"     :siteId 17335 :pageUrl "https://www.artsy.net/collection/understated" :note "the strongest reference — perfect grid of paintings on white with museum captions. Visually inspected. Confirms gallery-grid + serious caption is shipped convention."}
+  {:companyName "are.na"    :siteId 14307 :pageUrl "https://www.are.na/bruno-szenk/channels" :note "infinite-scroll grid without architecture; counter-reference"}
+  {:companyName "bbc"       :siteId 10527 :pageUrl "https://www.bbc.com/arts" :note "editorial arts feed with grid-based image-led cards; the editorial register"}
+  {:companyName "lume"      :siteId 18648 :pageUrl "https://www.stateofplaygames.com/interactive-art-gallery" :note "case-study with sectioned image grid"}
+  {:companyName "disneyland" :siteId 15229 :pageUrl "https://disneyland.disney.go.com/attractions/disneyland/disney-gallery" :note "visually inspected — the theme-park take on art gallery; counter-reference"}
+  {:companyName "nicolas-delaroche" :siteId 160550 :pageUrl "https://www.nicolasdelaroche.com/" :note "panoramic gallery interior — reminded that the room itself is a design choice"}
+  {:companyName "josh-sender" :siteId 160417 :pageUrl "https://www.joshsender.com/projects/" :note "photography portfolio with serious captions"}
+  {:companyName "gallery-guide-vienna" :siteId 158478 :pageUrl "https://galleryguide.at/institutions/mumok/" :note "museum-app discovery; institutional context"}
+  {:companyName "cnn"       :siteId 11909 :pageUrl "https://www.cnn.com/style/arts" :note "arts editorial — magazine register, NOT what this template is"}
+  {:companyName "boston-globe" :siteId 13547 :pageUrl "https://www.bostonglobe.com/magazine/" :note "editorial restraint reference"}]
+
+ :design-vocabulary
+ {:thesis "A museum hang. Every row is a 12-col grid where the picture rail (hairline) runs across all works in that row, and the labels below begin at the same y-coordinate regardless of plate aspect-ratio. The eye travels horizontally across works."
+  :palette {:wall "#f6f3ec (gallery wall)"
+            :wall-shade "#e8e2d2 (shadow side)"
+            :rail "#d4ccb6 (the picture rail)"
+            :ink "#1a1612"
+            :accession "#86735a (catalogue-number ochre — muted, tabular)"
+            :rule "#1a161220"}
+  :typography {:serif "Cormorant Garamond — italic for artist (small-caps weighting), italic for title, regular for curatorial lead"
+               :sans  "Inter Tight — credit lines, accession, docent"
+               :rule "Title carries inline italic year in sans tabular at .78rem .04em letter-spacing — the museum convention"}}
+
+ :design-moves
+ {:sight-line "Each .row is a 12-col grid with grid-template-rows: auto 1px auto auto. Each .work uses display:grid; grid-template-rows:subgrid; grid-row: 1 / span 4. So plate / rail / label / credit align across the row regardless of plate aspect-ratio. This IS the museum hang."
+  :wall-label "p.artist (italic small-caps style serif) + p.title (italic serif with inline sans tabular year suffix) + p.credit (sans 0.74rem with accession in muted ochre tabular figures). Typographically modelled on real museum wall-text."
+  :anchored-popover "Each .work plate carries anchor-name var(--anchor-name); each work's :nth-child receives a unique --anchor-name (--w-a..--w-d). The .extended popover uses position-anchor: var(--anchor-name) + left:anchor(right) + top:anchor(top). On unsupported browsers the popover falls back to absolute right-of-plate; on narrow viewports it collapses inline below the work."
+  :artwork-variety "Seven CSS-painted plates: ochre colour-field, monochrome hatch, nested-square Albers, sea-horizon, indigo monolith, two-tone diagonal Kelly, fresco fragment. Each is structurally different; none can be made identical to another by colour-swap."
+  :plate-shadows "1px black box-shadow + 12px 30px -22px ambient drop. On hover lifts -3px and shadow grows. Reads as paintings on a wall, not flat tiles."
+  :wall-light "Body background is a 180deg gradient that simulates the museum overhead lighting falling off toward the floor."
+  :docent "Footer panel below the hang: italic serif lead curator note + dt/dd grid (Catalogue/Audio guide/Accessibility/Photography) — the museum visitor-info card."}
+
+ :real-world-use "Catalogue / collection / curated range / portfolio where every piece deserves serious typographic respect. Drop-in: replace seven .plate--I..VII gradients with background-image url(...); rewrite seven .label blocks; keep architecture."
+
+ :anti-patterns
+ ["No price-led card layout. The accession number is the only number on the wall."
+  "No 'Add to cart'. No 'Wishlist'. No 'Share' icon stack."
+  "No autoplay carousel of feature images."
+  "No multi-line excerpt below the title trying to sell the work."
+  "No hover-to-open popover — the popover requires intent (click or button)."]
+
+ :browser-gates
+ {:required ["display:grid;grid-template-rows:subgrid", "aspect-ratio", "conic-gradient", "font-variation-settings"]
+  :progressive ["CSS Anchor Positioning — fallback to static absolute right-of-plate"
+                "subgrid — fallback degrades label alignment on uneven rows"]}
+
+ :prefers-reduced-motion
+ ["plate hover-lift transform suppressed"
+  "plate hover-shadow change suppressed"
+  "popover open/close still functional (interaction, not motion)"]
+
+ :file-size {:html "25.1 KB" :external "Google Fonts only" :images "none" :js "22 lines vanilla, popover only"}}

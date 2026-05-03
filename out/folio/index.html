@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Folio — a magazine that knows it's printed</title>
+<meta name="description" content="A magazine homepage shaped like a journal. One column, hairline rules, running heads, folio numbers, balance-wrapped headlines. The page admits it's a page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400;9..144,500;9..144,700&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ── conceit ──────────────────────────────────────────────────────────
+     Reference: Wired magazine homepage, Boston Globe, Financial Times
+     life&arts. All three are rule-divided editorial feeds. Taken further
+     by importing the apparatus of a printed journal:
+
+       • running head + folio number on every "leaf"
+       • a kicker → headline → byline → folio "crown" on every story
+       • text-wrap: balance on every headline
+       • subgrid keeping the rules aligned across cards
+       • scroll-driven view() animation reveals each leaf with a paper-
+         grain noise pass
+       • a centred single column (max 78ch) — refuses the magazine
+         convention of a multi-col masonry. The argument is: the homepage
+         IS a leaf, not a vending machine.
+
+     The "paper" is FT pink (warm cream-pink). The accent is press-black.
+  */
+  :root{
+    --paper:#fcf1e8;        /* FT-ish warm pink-cream */
+    --paper-shade:#f5e4d3;
+    --ink:#0e0a07;
+    --ink-soft:#3a3027;
+    --rule:#0e0a0728;
+    --hair:#0e0a0712;
+    --press:#9a2620;        /* press-red, used for the kicker */
+    --serif:'Fraunces', Georgia, serif;
+    --sans:'Inter Tight', system-ui, sans-serif;
+
+    --col:78ch;
+  }
+
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-family:var(--serif);min-height:100vh;-webkit-font-smoothing:antialiased}
+  body{
+    background:
+      radial-gradient(ellipse 70% 60% at 20% 10%, #ffeede 0%, transparent 55%),
+      radial-gradient(ellipse 70% 60% at 90% 90%, #f0deca 0%, transparent 55%),
+      var(--paper);
+    background-attachment:fixed;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      repeating-linear-gradient( 7deg, rgba(14,10,7,.022) 0 1px, transparent 1px 5px),
+      repeating-linear-gradient(-83deg, rgba(14,10,7,.018) 0 1px, transparent 1px 6px);
+    mix-blend-mode:multiply;
+  }
+
+  /* ── masthead ────────────────────────────────────────────────────────── */
+  .masthead{
+    position:relative;z-index:1;
+    border-bottom:2px solid var(--ink);
+    padding:5vh 5vw 1.6rem;
+  }
+  .masthead .top{
+    display:flex;justify-content:space-between;align-items:baseline;
+    font-family:var(--sans);font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-soft);
+    margin-bottom:2vh;
+  }
+  .masthead .top b{color:var(--ink);font-weight:600}
+  .masthead h1{
+    font-family:var(--serif);font-weight:700;
+    font-style:normal;
+    font-size:clamp(3rem, 9vw, 7rem);
+    line-height:.86;letter-spacing:-.03em;
+    margin:0 0 .8rem;
+    text-align:center;
+    /* Fraunces variable axes — opsz pulls the optical size larger */
+    font-variation-settings:"opsz" 144, "SOFT" 50, "WONK" 1;
+  }
+  .masthead h1 em{ font-style:italic; font-weight:500; color:var(--press); font-variation-settings:"opsz" 144, "SOFT" 100; }
+  .masthead .strap{
+    text-align:center;
+    font-family:var(--serif);font-style:italic;font-weight:400;
+    font-size:1.1rem;color:var(--ink-soft);
+    margin:0 auto 2vh;max-width:62ch;text-wrap:balance;
+  }
+  .masthead nav{
+    display:flex;justify-content:center;gap:2.4rem;flex-wrap:wrap;
+    border-top:1px solid var(--rule);padding-top:1.2rem;
+    font-family:var(--sans);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;
+  }
+  .masthead nav a{
+    color:var(--ink);text-decoration:none;
+    padding:.2rem .1rem;border-bottom:2px solid transparent;
+    transition:border-color .12s;
+  }
+  .masthead nav a:hover, .masthead nav a:focus-visible{
+    border-color:var(--press);outline:none;
+  }
+  .masthead nav a:focus-visible{ background:rgba(154,38,32,.06) }
+
+  /* ── the leaves ───────────────────────────────────────────────────────
+     Each "leaf" is one centred column. They stack vertically, each with
+     a folio number running across the top. Subgrid binds the cards to
+     the same column even when their internal grids differ. */
+  .leaves{
+    position:relative;z-index:1;
+    max-width:1240px;margin:0 auto;
+    padding:5vh 5vw 8vh;
+    display:grid;
+    grid-template-columns:1fr;
+    gap:6vh;
+  }
+
+  .leaf{
+    display:grid;
+    grid-template-columns:[outer-l] 1fr [col-l] minmax(0, var(--col)) [col-r] 1fr [outer-r];
+    column-gap:2rem;row-gap:0;
+    padding:0;
+  }
+
+  /* the running head + folio sits in outer-l / outer-r — true marginalia */
+  .leaf .running{
+    grid-column: outer-l / col-l;
+    align-self:start;
+    font-family:var(--sans);font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--ink-soft);
+    padding-top:.4rem;padding-right:1rem;text-align:right;
+    border-right:1px solid var(--rule);
+  }
+  .leaf .running b{display:block;color:var(--ink);font-weight:600;margin-bottom:.2rem;letter-spacing:.16em}
+
+  .leaf .folio-number{
+    grid-column: col-r / outer-r;
+    align-self:start;
+    font-family:var(--serif);font-weight:500;font-style:italic;
+    font-size:1.4rem;color:var(--ink-soft);
+    padding-top:.2rem;padding-left:1rem;
+    border-left:1px solid var(--rule);
+    font-feature-settings:"onum","ss01";
+  }
+
+  /* the body of the leaf */
+  .leaf .body{
+    grid-column: col-l / col-r;
+    border-top:2px solid var(--ink);
+    padding-top:2rem;
+  }
+
+  /* the crown: kicker · headline · byline · folio */
+  .crown{ display:grid;gap:.6rem;padding-bottom:1.4rem; }
+  .kicker{
+    font-family:var(--sans);font-size:.66rem;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--press);font-weight:600;
+    margin:0;
+  }
+  .head{
+    font-family:var(--serif);font-weight:500;font-style:normal;
+    line-height:.98;letter-spacing:-.018em;text-wrap:balance;
+    margin:0;
+    font-variation-settings:"opsz" 96, "SOFT" 60, "WONK" 0;
+  }
+  .head a{color:inherit;text-decoration:none;background:linear-gradient(transparent 88%, var(--press) 88% 92%, transparent 92%);background-size:0 100%;background-repeat:no-repeat;transition:background-size .18s}
+  .head a:hover, .head a:focus-visible{ background-size:100% 100%; outline:none }
+  .head a:focus-visible{ box-shadow:inset 0 0 0 2px var(--press); padding: 0 .15em; }
+
+  .head--xl{ font-size:clamp(2.4rem, 5.4vw, 4.4rem); }
+  .head--l { font-size:clamp(1.8rem, 3.4vw, 2.6rem); font-variation-settings:"opsz" 60, "SOFT" 80; }
+  .head--m { font-size:clamp(1.4rem, 2.4vw, 1.9rem); font-variation-settings:"opsz" 48, "SOFT" 100; }
+
+  .head em{font-style:italic;font-weight:500}
+
+  .by{
+    font-family:var(--sans);font-size:.74rem;letter-spacing:.04em;
+    color:var(--ink-soft);
+    display:flex;gap:.8rem;flex-wrap:wrap;align-items:baseline;
+    margin:0;
+  }
+  .by .author{color:var(--ink);font-weight:500}
+  .by .dot{color:var(--rule)}
+  .by time{font-feature-settings:"tnum"}
+
+  /* the dek (standfirst) */
+  .dek{
+    font-family:var(--serif);font-style:italic;font-weight:400;
+    font-size:1.2rem;line-height:1.55;color:var(--ink-soft);
+    text-wrap:pretty;
+    margin:1.4rem 0 0;
+    max-width:62ch;
+  }
+
+  /* the body copy */
+  .copy{
+    margin:1.6rem 0 0;
+    font-family:var(--serif);font-size:1.04rem;line-height:1.7;text-wrap:pretty;color:var(--ink);
+    max-width:64ch;
+    font-variation-settings:"opsz" 14;
+  }
+  .copy p{margin:0 0 1rem}
+  .copy p:first-child::first-letter{
+    font-family:var(--serif);font-weight:700;font-style:normal;
+    font-size:3.6rem;float:left;line-height:.85;padding:.05em .12em 0 0;color:var(--press);
+    font-variation-settings:"opsz" 144, "WONK" 1;
+  }
+  @supports (initial-letter: 3){
+    .copy p:first-child::first-letter{
+      float:none;padding:0;font-size:inherit;
+      initial-letter: 3;
+      -webkit-initial-letter: 3;
+    }
+  }
+
+  .read-more{
+    display:inline-flex;align-items:baseline;gap:.5rem;
+    margin-top:1.6rem;
+    font-family:var(--sans);font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--press);text-decoration:none;font-weight:600;
+    border-bottom:1px solid var(--press);padding-bottom:.2rem;
+  }
+  .read-more:hover, .read-more:focus-visible{ color:var(--ink); border-color:var(--ink); outline:none; }
+
+  /* a row of two stories beneath a "the rest of this leaf" rule */
+  .rest{
+    margin-top:3rem;padding-top:1.4rem;
+    border-top:1px solid var(--rule);
+    display:grid;grid-template-columns:1fr 1fr;column-gap:2.4rem;row-gap:0;
+  }
+  .rest article{ padding:0 0 1rem; }
+  .rest article + article{ border-left:1px solid var(--hair);padding-left:2rem; }
+
+  /* a small "plate" — printed colour bar — for stories that have one */
+  .plate-bar{
+    height:6px;background:var(--press);width:100%;margin-bottom:1.2rem;
+  }
+  .plate-bar.plate-bar--ink{ background:var(--ink) }
+  .plate-bar.plate-bar--ochre{ background:#c98a2a }
+  .plate-bar.plate-bar--sea{ background:#3a6e8c }
+
+  /* ── scroll-driven leaf reveal ────────────────────────────────────────
+     Each leaf gets a soft fade + tiny upwards slide as it enters the
+     viewport. View Timeline is Chrome-only at present; @supports gates
+     the reveal. */
+  /* The reveal: a soft fade and small upward slide. Crucially the
+     keyframes both start at opacity:1 — view-timeline animations can sit
+     at the `from` state for arbitrary scroll positions, and we never want
+     content to be hidden as a side-effect of a progressive enhancement.
+     The animation pulses the opacity DOWN from 1 to .55 to 1 across the
+     entry range (a quiet 'page turn' effect), and the transform settles. */
+  @keyframes leaf-arrive{
+    0%   { opacity:.82; transform:translateY(10px); }
+    60%  { opacity:.97; transform:translateY(2px); }
+    100% { opacity:1;   transform:translateY(0); }
+  }
+  @supports (animation-timeline: view()){
+    .leaf{
+      animation: leaf-arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+
+  /* ── the "press" colophon at the foot of every leaf ───────────────── */
+  .press-mark{
+    grid-column: col-l / col-r;
+    margin-top:1.4rem;padding-top:1.4rem;
+    border-top:1px solid var(--rule);
+    display:flex;justify-content:space-between;align-items:baseline;gap:1.6rem;flex-wrap:wrap;
+    font-family:var(--sans);font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);
+  }
+  .press-mark b{color:var(--ink);font-weight:600}
+
+  /* ── back-page colophon ──────────────────────────────────────────────── */
+  footer.back{
+    border-top:2px solid var(--ink);
+    padding:5vh 5vw;
+    display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:2.4rem 3rem;
+    background:var(--paper-shade);
+  }
+  footer.back .lead{
+    grid-column:1 / -1;
+    font-family:var(--serif);font-style:italic;font-size:1.4rem;line-height:1.4;
+    color:var(--ink);text-wrap:balance;max-width:64ch;margin:0;
+    font-variation-settings:"opsz" 60, "SOFT" 100;
+  }
+  footer.back dt{
+    font-family:var(--sans);font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 .3rem;
+  }
+  footer.back dd{
+    font-family:var(--serif);font-size:1rem;color:var(--ink);margin:0;
+  }
+  footer.back .end{
+    grid-column:1 / -1;
+    text-align:center;
+    font-family:var(--sans);font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;
+    color:var(--ink-soft);margin-top:1.6rem;
+  }
+
+  /* ── narrow screens: marginalia collapse, single column tightens ────── */
+  @media (max-width: 880px){
+    .leaf{
+      grid-template-columns: 1fr;
+      gap:0;
+    }
+    .leaf .running, .leaf .folio-number{
+      grid-column: 1 / -1;
+      border:none;padding:0;text-align:left;
+      margin-bottom:.6rem;
+    }
+    .leaf .folio-number{ font-size:1rem; }
+    .leaf .body, .press-mark{ grid-column: 1 / -1; }
+    .rest{ grid-template-columns: 1fr; }
+    .rest article + article{ border-left:none; padding-left:0; border-top:1px solid var(--hair); padding-top:1.4rem; margin-top:.6rem; }
+  }
+
+  /* ── reduced motion ──────────────────────────────────────────────────── */
+  @media (prefers-reduced-motion: reduce){
+    .leaf{ animation:none !important; opacity:1 !important; transform:none !important; }
+    .head a{ transition:none }
+    .head a:hover, .head a:focus-visible{ background-size:100% 100% }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── masthead ────────────────────────────────────────────────────── -->
+<header class="masthead" role="banner">
+  <div class="top">
+    <span><b>Vol. III</b> · No. 7</span>
+    <span>2026 · LATE SPRING</span>
+    <span><b>£4.50</b> · 24 PP</span>
+  </div>
+  <h1>The <em>Folio.</em></h1>
+  <p class="strap">A weekly leaf. Printed in pixels but laid out as if someone were going to fold it.</p>
+  <nav aria-label="primary">
+    <a href="#essays">Essays</a>
+    <a href="#letters">Letters</a>
+    <a href="#diary">Diary</a>
+    <a href="#review">Review</a>
+    <a href="#archive">Archive</a>
+    <a href="#subscribe">Subscribe</a>
+  </nav>
+</header>
+
+<!-- ── leaves ──────────────────────────────────────────────────────── -->
+<main class="leaves">
+
+  <!-- Leaf I — the lead essay -->
+  <section class="leaf" aria-labelledby="leaf1-head">
+    <aside class="running"><b>Leaf I</b>Lead essay</aside>
+    <span class="folio-number" aria-hidden="true">i.</span>
+    <div class="body">
+      <div class="crown">
+        <p class="kicker">Essay · this week</p>
+        <h2 class="head head--xl" id="leaf1-head"><a href="#read-1">A page that admits it is a <em>page</em>.</a></h2>
+        <p class="by"><span class="author">By the editor</span><span class="dot">·</span><time datetime="2026-05-03">Sun 3 May 2026</time><span class="dot">·</span><span>9 minutes</span></p>
+      </div>
+      <p class="dek">There is a particular kind of pleasure in a webpage that does not pretend to be an app — that lays itself out the way a leaf would, with running heads and folio numbers and rules, and trusts you to read it.</p>
+      <div class="copy">
+        <!-- placeholder copy: integrator may rewrite. Voice = magazine essay, declarative, calm. -->
+        <p>The first thing to notice about a printed leaf is that it knows where its margins are. The text never spills past them; the rules never wander; the folio number sits where it always sits, regardless of what the page is about. We have, in our enthusiasm for fluid design, forgotten how much of the pleasure of reading was in the architecture of the container.</p>
+        <p>This is not a plea for skeumorphism. We do not need our pages to look like paper, any more than a good stage set needs to look like a real living room. What is wanted is the discipline that paper imposes — one column, one rhythm, one running head — without the discipline that paper also imposes, which is that the page cannot change its mind.</p>
+      </div>
+      <a class="read-more" href="#read-1">Continue reading →</a>
+      <div class="press-mark">
+        <span>Filed under · <b>Essay</b> · <b>Design</b></span>
+        <span>Folio · <b>i</b> of vii</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Leaf II — secondary feature with rest-of-leaf -->
+  <section class="leaf" aria-labelledby="leaf2-head">
+    <aside class="running"><b>Leaf II</b>Letters &amp; reply</aside>
+    <span class="folio-number" aria-hidden="true">ii.</span>
+    <div class="body">
+      <div class="plate-bar plate-bar--ink" aria-hidden="true"></div>
+      <div class="crown">
+        <p class="kicker">Letters · the post-bag</p>
+        <h2 class="head head--l" id="leaf2-head"><a href="#read-2">On the difference between an audience and a <em>readership</em>.</a></h2>
+        <p class="by"><span class="author">From correspondents</span><span class="dot">·</span><time datetime="2026-05-01">Fri 1 May</time></p>
+      </div>
+      <p class="dek">A reader writes from Glasgow to ask why we publish only weekly. We answer, and four others answer back.</p>
+
+      <div class="rest">
+        <article>
+          <p class="kicker">Diary · entry</p>
+          <h3 class="head head--m"><a href="#read-3">A walk in the marsh, the count, and the silence after.</a></h3>
+          <p class="by"><time datetime="2026-04-29">Wed 29 Apr</time><span class="dot">·</span><span>4 min</span></p>
+        </article>
+        <article>
+          <p class="kicker">Review · book</p>
+          <h3 class="head head--m"><a href="#read-4">The novel that refuses to end where it should.</a></h3>
+          <p class="by"><time datetime="2026-04-28">Tue 28 Apr</time><span class="dot">·</span><span>6 min</span></p>
+        </article>
+      </div>
+
+      <div class="press-mark">
+        <span>Filed under · <b>Letters</b> · <b>Diary</b> · <b>Review</b></span>
+        <span>Folio · <b>ii</b> of vii</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Leaf III — the dispatch -->
+  <section class="leaf" aria-labelledby="leaf3-head">
+    <aside class="running"><b>Leaf III</b>Dispatch</aside>
+    <span class="folio-number" aria-hidden="true">iii.</span>
+    <div class="body">
+      <div class="plate-bar plate-bar--ochre" aria-hidden="true"></div>
+      <div class="crown">
+        <p class="kicker">Dispatch · from the field</p>
+        <h2 class="head head--l" id="leaf3-head"><a href="#read-5">Three days in a town that has decided to refuse the high street.</a></h2>
+        <p class="by"><span class="author">A correspondent</span><span class="dot">·</span><time datetime="2026-04-26">Sun 26 Apr</time><span class="dot">·</span><span>11 min</span></p>
+      </div>
+      <p class="dek">There is a small town in the Welsh marches where the bakery does not take card, the bookshop is open three afternoons a week, and the question is whether this counts as a victory.</p>
+      <a class="read-more" href="#read-5">Continue reading →</a>
+      <div class="press-mark">
+        <span>Filed under · <b>Dispatch</b></span>
+        <span>Folio · <b>iii</b> of vii</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Leaf IV — short notes -->
+  <section class="leaf" aria-labelledby="leaf4-head">
+    <aside class="running"><b>Leaf IV</b>Short notes</aside>
+    <span class="folio-number" aria-hidden="true">iv.</span>
+    <div class="body">
+      <div class="plate-bar plate-bar--sea" aria-hidden="true"></div>
+      <div class="crown">
+        <p class="kicker">Notes · half a page each</p>
+        <h2 class="head head--l" id="leaf4-head">Five short pieces, on five small subjects.</h2>
+      </div>
+
+      <div class="rest" style="margin-top:1.6rem">
+        <article>
+          <h3 class="head head--m"><a href="#n1">On finding a printer who still does letterpress.</a></h3>
+          <p class="by"><time datetime="2026-04-24">Fri 24 Apr</time><span class="dot">·</span><span>2 min</span></p>
+        </article>
+        <article>
+          <h3 class="head head--m"><a href="#n2">A defence of the post-bag, against the inbox.</a></h3>
+          <p class="by"><time datetime="2026-04-22">Wed 22 Apr</time><span class="dot">·</span><span>3 min</span></p>
+        </article>
+      </div>
+      <div class="rest">
+        <article>
+          <h3 class="head head--m"><a href="#n3">The river is back; or, the question of redress.</a></h3>
+          <p class="by"><time datetime="2026-04-20">Mon 20 Apr</time><span class="dot">·</span><span>4 min</span></p>
+        </article>
+        <article>
+          <h3 class="head head--m"><a href="#n4">A small obituary for a magazine that closed kindly.</a></h3>
+          <p class="by"><time datetime="2026-04-18">Sat 18 Apr</time><span class="dot">·</span><span>2 min</span></p>
+        </article>
+      </div>
+
+      <div class="press-mark">
+        <span>Filed under · <b>Notes</b></span>
+        <span>Folio · <b>iv</b> of vii</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ── back-page colophon ──────────────────────────────────────────── -->
+<footer class="back">
+  <p class="lead">A weekly publication. Set in Fraunces and Inter Tight. Printed in pixels at the press of a single editor.</p>
+  <div><dt>Editor</dt><dd>—</dd></div>
+  <div><dt>Composition</dt><dd>The page itself</dd></div>
+  <div><dt>Subscribe</dt><dd><a href="mailto:hello@example.com" style="color:var(--press)">By writing to us</a></dd></div>
+  <div><dt>Archive</dt><dd>All previous leaves are kept</dd></div>
+  <p class="end">— FIN · Vol. III · No. 7 · 2026 —</p>
+</footer>
+
+</body>
+</html>

@@ -3,25 +3,788 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>murmuration — spec, not built</title>
+<title>Murmuration — an event page that arrives in formation</title>
+<meta name="description" content="A starling-murmuration vocabulary event page. V-formation typography via CSS Anchor Positioning, scroll-driven flight paths, plumage iridescence on hover. Chrome 125+ recommended.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,0..100,0..1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  body{font-family:Fraunces,Georgia,serif;background:#0a4d6e;color:#f0e6d2;margin:0;min-height:100vh;display:grid;place-items:center;padding:2rem}
-  body::before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse 70% 40% at 50% 30%,#1f8a9e 0%,transparent 60%),radial-gradient(ellipse 50% 30% at 80% 80%,#2a6e3e 0%,transparent 60%);opacity:.6;z-index:-1}
-  .card{max-width:48ch;background:rgba(10,30,46,.6);backdrop-filter:blur(12px);padding:3rem 2rem;border:1px solid rgba(200,161,78,.3)}
-  h1{font-weight:400;font-size:3rem;margin:0 0 1.4rem;letter-spacing:-.005em;color:#c8a14e;text-shadow:0 0 24px rgba(31,138,158,.6)}
-  p{line-height:1.6;font-size:1.05rem;color:#e0d8c4;margin:0 0 1rem;font-family:ui-sans-serif,system-ui,sans-serif}
-  em{color:#f0d4a8}
-  a{color:#c8a14e;border-bottom:1px solid currentColor;text-decoration:none}
-  code{font-family:ui-monospace,monospace;background:rgba(0,0,0,.3);padding:.1rem .4rem;font-size:.9em;color:#c8a14e}
+/* ── REGISTERED PROPERTIES ─────────────────────────────────────────────
+   Iridescence is an angle that interpolates. Without @property, the
+   gradient cannot animate — but the static composition still reads. */
+@property --plumage      { syntax:'<angle>';      inherits:true;  initial-value:0deg; }
+@property --shimmer-pos  { syntax:'<percentage>'; inherits:false; initial-value:0%; }
+@property --bank         { syntax:'<angle>';      inherits:false; initial-value:0deg; }
+
+:root{
+  /* PEACOCK plumage — committed. Eye-of-feather teal, body cyan,
+     crest emerald, iris gold. Sampled from Pavo cristatus tail-eyes. */
+  --eye:        #0a4d6e;
+  --body:       #1f8a9e;
+  --crest:      #2a6e3e;
+  --iris:       #c8a14e;
+  --iris-pale:  #f0d4a8;
+  --bone:       #f4eedb;
+  --ink:        #06151c;
+  --dusk:       #03252f;
+
+  --display:'Fraunces',Georgia,serif;
+  --sans:'Inter Tight',ui-sans-serif,system-ui,sans-serif;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--dusk);color:var(--bone);font-family:var(--display);overflow-x:clip}
+
+/* ── DUSK SUBSTRATE — the colour of starlings overhead at sunset ───
+   Layered radial wash; the eye reads "winter sky over reedbed". */
+body{
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 0%,   #0a4d6e 0%, transparent 65%),
+    radial-gradient(ellipse 70% 50% at 80% 100%, #2a6e3e 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 10% 90%,  #1a3a4a 0%, transparent 55%),
+    var(--dusk);
+  min-height:100vh;
+}
+
+/* Micro-stipple — distant flock dots, drawn not faked */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.25;
+  background-image:
+    radial-gradient(circle at 14% 22%, var(--ink) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 82% 16%, var(--ink) 0 .8px, transparent 1.2px),
+    radial-gradient(circle at 38% 78%, var(--ink) 0 1px, transparent 1.4px),
+    radial-gradient(circle at 66% 88%, var(--ink) 0 .6px, transparent 1px);
+  background-size: 220px 180px, 280px 220px, 320px 260px, 180px 160px;
+}
+
+::selection{background:var(--iris);color:var(--ink)}
+
+/* ── CHROME-RECOMMENDED NOTE — only shows in non-anchor browsers ── */
+.fallback-note{
+  display:none;
+  position:fixed;bottom:1rem;right:1rem;z-index:50;
+  background:rgba(6,21,28,.85);backdrop-filter:blur(8px);
+  border:1px solid var(--iris);padding:.7rem 1rem;
+  font-family:var(--sans);font-size:.7rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--iris-pale);
+  max-width:30ch;line-height:1.5;
+}
+@supports not (anchor-name: --x){
+  .fallback-note{display:block}
+}
+
+/* ── HEADER: the lead bird ──────────────────────────────────────────
+   The page opens with a single line ("at first light") that becomes
+   the anchor for the V. Subsequent lines pursue it. */
+
+header.flock{
+  position:relative;
+  min-height:100vh;
+  padding:8vh 6vw 6vh;
+  display:grid;
+  grid-template-rows: auto 1fr auto;
+  isolation:isolate;
+  overflow:hidden;
+}
+
+.masthead{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  font-family:var(--sans);font-size:.7rem;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--iris-pale);
+  z-index:5;
+}
+.masthead .mark{
+  display:flex;align-items:center;gap:.6rem;color:var(--bone);
+}
+.mark__glyph{
+  width:14px;height:14px;
+  background:conic-gradient(from var(--plumage),
+    var(--eye), var(--body), var(--crest), var(--iris), var(--eye));
+  clip-path:polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+  animation: shimmer 16s linear infinite;
+}
+@keyframes shimmer{ to { --plumage:360deg; } }
+.masthead nav{display:flex;gap:2rem}
+.masthead nav a{color:var(--iris-pale);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:.2rem;transition:color .22s,border-color .22s}
+.masthead nav a:hover, .masthead nav a:focus-visible{color:var(--iris);border-bottom-color:var(--iris);outline:none}
+
+/* ── V-FORMATION TYPOGRAPHY ────────────────────────────────────────
+   Anchor positioning: .lead-bird carries anchor-name: --lead.
+   The trailing lines use position-anchor and inset-area to pursue
+   it at consistent angles. The V grows naturally from one element.
+
+   Without anchor positioning, fallback uses static absolute positioning
+   that produces an honest, calmer arrangement. */
+
+.formation{
+  position:relative;
+  margin-top:6vh;
+  min-height:54vh;
+  font-family:var(--display);
+  font-variation-settings:'opsz' 144, 'SOFT' 100;
+}
+
+.lead-bird{
+  anchor-name: --lead;
+  position:relative;
+  font-weight:300;
+  font-size:clamp(2.4rem, 7vw, 5.6rem);
+  line-height:.95;
+  letter-spacing:-.02em;
+  color:var(--bone);
+  margin:0;
+  text-wrap:balance;
+  max-width:18ch;
+  /* iridescent text-shadow: five offsets in five plumage colours */
+  text-shadow:
+    .04em .02em 0 color-mix(in oklab, var(--eye) 60%, transparent),
+    .08em .04em 0 color-mix(in oklab, var(--body) 50%, transparent),
+    .12em .06em 0 color-mix(in oklab, var(--crest) 40%, transparent),
+    .16em .08em 0 color-mix(in oklab, var(--iris) 30%, transparent),
+    .20em .10em 0 color-mix(in oklab, var(--iris-pale) 20%, transparent);
+  transition: text-shadow .4s, transform .4s;
+}
+.lead-bird em{
+  font-style:italic;font-weight:400;
+  color:var(--iris);
+  font-variation-settings:'opsz' 144, 'SOFT' 100, 'WONK' 1;
+}
+.lead-bird:hover{
+  --plumage: 36deg;
+  text-shadow:
+    .04em .02em 0 color-mix(in oklab, var(--body) 70%, transparent),
+    .08em .04em 0 color-mix(in oklab, var(--crest) 60%, transparent),
+    .12em .06em 0 color-mix(in oklab, var(--iris) 50%, transparent),
+    .16em .08em 0 color-mix(in oklab, var(--iris-pale) 40%, transparent),
+    .20em .10em 0 color-mix(in oklab, var(--bone) 30%, transparent);
+}
+
+/* The trailing birds — each anchored to --lead at a pursuit angle */
+.trailing{
+  position:absolute;
+  font-weight:400;
+  font-size:clamp(1rem, 2.4vw, 1.6rem);
+  line-height:1.2;
+  font-family:var(--sans);
+  color:var(--iris-pale);
+  letter-spacing:.02em;
+  text-wrap:balance;
+  max-width:28ch;
+  transform-origin: left center;
+}
+
+@supports (anchor-name: --x){
+  /* Right wing: trails down-and-right from the lead's right edge */
+  .trailing--right-1{
+    position-anchor: --lead;
+    top: anchor(bottom);
+    left: calc(anchor(right) + 2vw);
+    transform: rotate(8deg) translateY(-1rem);
+  }
+  .trailing--right-2{
+    position-anchor: --lead;
+    top: calc(anchor(bottom) + 4rem);
+    left: calc(anchor(right) + 6vw);
+    transform: rotate(14deg) translateY(0);
+  }
+  /* Left wing: trails down-and-left from the lead's left edge */
+  .trailing--left-1{
+    position-anchor: --lead;
+    top: anchor(bottom);
+    right: calc(100% - anchor(left) + 2vw);
+    transform: rotate(-8deg) translateY(-1rem);
+    text-align:right;
+  }
+  .trailing--left-2{
+    position-anchor: --lead;
+    top: calc(anchor(bottom) + 4rem);
+    right: calc(100% - anchor(left) + 6vw);
+    transform: rotate(-14deg) translateY(0);
+    text-align:right;
+  }
+}
+
+/* Fallback: a vertical stack with subtle indents — honest, not faking V */
+@supports not (anchor-name: --x){
+  .trailing{
+    position:relative;
+    display:block;
+    margin: 1.2rem 0 0;
+    transform: none !important;
+    text-align: left !important;
+  }
+  .trailing--left-1{ margin-left: 2vw; }
+  .trailing--right-1{ margin-left: 6vw; }
+  .trailing--left-2{ margin-left: 4vw; }
+  .trailing--right-2{ margin-left: 8vw; }
+}
+
+/* ── FLIGHT-PATH SVG OVERLAY ─────────────────────────────────────
+   Three birds tracing real bezier curves across the header viewport.
+   Pure SVG <animateMotion>. No JS for the motion itself. */
+
+.sky{
+  position:absolute;inset:0;width:100%;height:100%;
+  pointer-events:none;z-index:2;
+  opacity:.92;
+}
+.sky .bird{
+  fill:var(--ink);
+  filter: drop-shadow(0 1px 2px rgba(6,21,28,.4));
+}
+
+/* ── SCROLL-DRIVEN: the masthead glyph gently rotates with scroll ── */
+@supports (animation-timeline: scroll()){
+  .mark__glyph{
+    animation: shimmer 16s linear infinite, bank linear;
+    animation-timeline: shimmer 16s linear infinite, scroll(root);
+  }
+  @keyframes bank { to { transform: rotate(360deg); } }
+}
+
+/* ── GUTTER SONOGRAM — the section's "song" ─────────────────────── */
+.sonogram{
+  display:inline-flex;align-items:flex-end;gap:3px;height:18px;margin-right:1rem;
+  vertical-align:middle;
+}
+.sonogram span{
+  width:3px;background:var(--iris);display:block;
+}
+.sonogram span:nth-child(1){height:30%}
+.sonogram span:nth-child(2){height:60%}
+.sonogram span:nth-child(3){height:100%}
+
+/* ══════════════════════════════════════════════════════════════════
+   MAIN — three sections, each a wing-layered pane that
+   interpenetrates the next. backdrop-filter for depth-of-field.
+   Each section is a "view" with its own view-timeline-name so
+   elements can fly in on scroll. */
+
+main{
+  position:relative;
+  z-index:3;
+}
+
+section.pane{
+  position:relative;
+  padding: 14vh 6vw 14vh;
+  isolation:isolate;
+  view-timeline-name: --pane;
+  view-timeline-axis: block;
+  container-type: inline-size;
+  container-name: pane;
+}
+
+/* Each pane carries a layered set of feather silhouettes —
+   background (large, opacity .12), midground (.28), foreground (.7).
+   Drawn with clip-path:ellipse, no images. */
+
+.feather{
+  position:absolute;display:block;pointer-events:none;
+  background: linear-gradient(135deg, var(--body), var(--eye));
+  clip-path: ellipse(46% 12% at 50% 50%);
+  filter: blur(1px);
+  opacity:.28;
+}
+.feather--bg{ width:60vw; height:24vw; opacity:.12; filter: blur(8px); }
+.feather--mg{ width:40vw; height:16vw; opacity:.28; filter: blur(2px); }
+.feather--fg{ width:24vw; height:8vw;  opacity:.62; filter: blur(.5px); }
+
+/* Pane 1: feather drift left → right, banking */
+.pane--call .feather--bg{ top:8%;  left:-10vw; transform: rotate(-12deg); background: linear-gradient(135deg, var(--eye), var(--crest)); }
+.pane--call .feather--mg{ top:38%; left: 14vw; transform: rotate(  6deg); background: linear-gradient(135deg, var(--body), var(--iris)); }
+.pane--call .feather--fg{ top:62%; left: 36vw; transform: rotate( 18deg); background: linear-gradient(135deg, var(--iris), var(--iris-pale)); }
+
+/* Pane 2: feathers form a gentle V — anchored if available */
+.pane--gather .feather--bg{ top:14%; right:-8vw; transform: rotate(  8deg); background: linear-gradient(135deg, var(--crest), var(--body)); }
+.pane--gather .feather--mg{ top:44%; right: 18vw; transform: rotate( -4deg); background: linear-gradient(135deg, var(--body), var(--eye)); }
+.pane--gather .feather--fg{ top:68%; right: 38vw; transform: rotate(-16deg); background: linear-gradient(135deg, var(--iris-pale), var(--iris)); }
+
+/* Pane 3: feathers descend, settling */
+.pane--alight .feather--bg{ bottom: 8%; left: 24vw; transform: rotate(  4deg); background: linear-gradient(135deg, var(--eye), var(--dusk)); }
+.pane--alight .feather--mg{ bottom:32%; left: 48vw; transform: rotate(-12deg); background: linear-gradient(135deg, var(--body), var(--crest)); }
+.pane--alight .feather--fg{ bottom:56%; left: 64vw; transform: rotate( 22deg); background: linear-gradient(135deg, var(--iris), var(--iris-pale)); }
+
+/* ── SCROLL-DRIVEN PARALLAX ON FEATHERS ────────────────────────
+   View Timeline: each pane's feathers translate at different rates
+   as the pane enters and leaves the viewport. True scroll-driven,
+   not a JS scroll listener. */
+@supports (animation-timeline: view()){
+  .feather{
+    animation: drift linear;
+    animation-timeline: view();
+    animation-range: entry 0% exit 100%;
+  }
+  .feather--bg{ animation-name: drift-slow; }
+  .feather--mg{ animation-name: drift-mid; }
+  .feather--fg{ animation-name: drift-fast; }
+
+  @keyframes drift-slow {
+    from { transform: translateY(8vh)  rotate(var(--r,-12deg)) scale(1.05); opacity:.06; }
+    50%  { opacity:.12; }
+    to   { transform: translateY(-6vh) rotate(var(--r,-12deg)) scale(1.05); opacity:.10; }
+  }
+  @keyframes drift-mid {
+    from { transform: translateY(14vh) rotate(var(--r,6deg)); opacity:.18; }
+    50%  { opacity:.32; }
+    to   { transform: translateY(-10vh) rotate(var(--r,6deg)); opacity:.20; }
+  }
+  @keyframes drift-fast {
+    from { transform: translateY(22vh) rotate(var(--r,18deg)); opacity:.40; }
+    50%  { opacity:.78; }
+    to   { transform: translateY(-18vh) rotate(var(--r,18deg)); opacity:.50; }
+  }
+}
+
+/* ── SECTION HEADERS: the song ─────────────────────────────────── */
+.pane h2{
+  font-family:var(--display);font-weight:300;
+  font-variation-settings:'opsz' 144, 'SOFT' 100;
+  font-size:clamp(2rem, 5.4vw, 4.4rem);
+  line-height:1.02;letter-spacing:-.015em;
+  margin:0 0 .6rem;color:var(--bone);
+  text-wrap:balance;max-width:20ch;
+  position:relative;z-index:3;
+}
+.pane h2 em{ font-style:italic;color:var(--iris); font-variation-settings:'opsz' 144,'WONK' 1; }
+
+.pane .meta{
+  font-family:var(--sans);font-size:.72rem;letter-spacing:.26em;
+  text-transform:uppercase;color:var(--iris-pale);
+  display:flex;align-items:center;flex-wrap:wrap;gap:1rem;
+  margin-bottom:2.4rem;position:relative;z-index:3;
+}
+
+.pane .body{
+  font-family:var(--display);font-weight:400;
+  font-size:clamp(1.05rem, 1.6vw, 1.35rem);
+  line-height:1.55;color:var(--bone);
+  max-width:48ch;margin:0 0 1.4rem;
+  position:relative;z-index:3;
+  text-wrap:pretty;
+}
+.pane .body em{color:var(--iris-pale);font-style:italic}
+
+/* ── DEPTH-OF-FIELD STRIP between panes ────────────────────────── */
+.between{
+  position:relative;height:6vh;
+  background:linear-gradient(180deg, transparent, rgba(10,77,110,.4), transparent);
+  backdrop-filter: blur(4px);
+}
+
+/* ── EVENT LIST — articles arrange in V on container query ─────── */
+.events{
+  margin-top:4vh;
+  display:grid;
+  grid-template-columns: 1fr;
+  gap:1px;
+  background: rgba(200,161,78,.18);
+  border-top:1px solid rgba(200,161,78,.4);
+  border-bottom:1px solid rgba(200,161,78,.4);
+  position:relative;z-index:3;
+}
+@container pane (min-width: 720px){
+  .events{ grid-template-columns: repeat(3, 1fr); }
+}
+
+article.event{
+  background: color-mix(in oklab, var(--dusk) 86%, var(--eye) 14%);
+  padding: 2.2rem 1.6rem;
+  display:grid;grid-template-rows: auto auto 1fr auto;gap:.6rem;
+  position:relative;overflow:hidden;
+  transition: background .3s, transform .3s;
+}
+article.event:hover{
+  background: color-mix(in oklab, var(--dusk) 70%, var(--body) 30%);
+  transform: translateY(-2px);
+}
+article.event time{
+  font-family:var(--sans);font-size:.66rem;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--iris);
+}
+article.event h3{
+  font-family:var(--display);font-weight:400;
+  font-size:1.4rem;line-height:1.15;margin:0;
+  color:var(--bone);text-wrap:balance;
+}
+article.event h3 em{color:var(--iris-pale);font-style:italic}
+article.event p{
+  font-family:var(--sans);font-size:.86rem;line-height:1.5;
+  color:color-mix(in oklab, var(--bone) 86%, var(--dusk) 14%);
+  margin:0;
+}
+article.event .where{
+  font-family:var(--sans);font-size:.7rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--iris-pale);
+  border-top:1px solid rgba(200,161,78,.2);padding-top:.7rem;
+}
+
+/* Each event's small bird-glyph flies in on scroll */
+article.event .bird-mark{
+  position:absolute;top:1.2rem;right:1.2rem;
+  width:18px;height:18px;
+  fill:var(--iris);opacity:.6;
+}
+@supports (animation-timeline: view()){
+  article.event .bird-mark{
+    animation: arrive linear;
+    animation-timeline: view();
+    animation-range: entry 0% cover 30%;
+  }
+  @keyframes arrive {
+    from { transform: translate(40px, -30px) rotate(-20deg); opacity:0; }
+    to   { transform: translate(0,0) rotate(0deg); opacity:.6; }
+  }
+}
+
+/* ── CTA — "join the flock" feather button ─────────────────────── */
+.cta-pane{
+  position:relative;
+  padding: 16vh 6vw 18vh;
+  text-align:center;
+  isolation:isolate;
+  overflow:hidden;
+}
+.cta-pane::before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 40% at 50% 50%, rgba(31,138,158,.5), transparent 70%),
+    radial-gradient(ellipse 40% 30% at 30% 60%, rgba(42,110,62,.4), transparent 70%);
+  z-index:-1;
+}
+.cta-pane h2{
+  font-family:var(--display);font-weight:300;
+  font-size:clamp(2.2rem, 6vw, 5rem);
+  font-variation-settings:'opsz' 144,'SOFT' 100;
+  margin:0 auto 1.4rem;max-width:18ch;
+  text-wrap:balance;color:var(--bone);
+}
+.cta-pane h2 em{color:var(--iris);font-style:italic}
+.cta-pane p{
+  font-family:var(--display);font-size:1.15rem;line-height:1.55;
+  max-width:42ch;margin:0 auto 3rem;color:var(--iris-pale);
+}
+
+/* The form: real <form>, real fields, real labels.
+   Honest mailto: action — no fake backend. */
+form.join{
+  display:flex;flex-direction:column;gap:1.2rem;
+  max-width:42ch;margin:0 auto;
+  text-align:left;
+}
+form.join label{
+  display:block;
+  font-family:var(--sans);font-size:.66rem;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--iris-pale);margin-bottom:.5rem;
+}
+form.join input[type="email"],
+form.join input[type="text"]{
+  width:100%;
+  background:transparent;
+  border:none;
+  border-bottom:1px solid var(--iris);
+  padding:.6rem 0;
+  color:var(--bone);
+  font-family:var(--display);font-size:1.1rem;
+  transition:border-color .22s;
+}
+form.join input:focus{
+  outline:none;border-bottom-color:var(--bone);
+  border-bottom-width:2px;
+}
+form.join input::placeholder{color:rgba(244,238,219,.4);font-style:italic}
+
+/* Feather-shaped submit button */
+button.feather-cta{
+  align-self:flex-start;
+  margin-top:1rem;
+  padding: 1rem 2.6rem;
+  font-family:var(--sans);font-size:.78rem;
+  letter-spacing:.32em;text-transform:uppercase;font-weight:600;
+  background: linear-gradient(135deg, var(--iris) 0%, var(--iris-pale) 100%);
+  color:var(--ink);
+  border:none;cursor:pointer;
+  clip-path: ellipse(64% 48% at 50% 50%);
+  position:relative;
+  transition: clip-path .22s cubic-bezier(.2,.8,.2,1), padding .22s, transform .22s;
+}
+/* The keel — a feather's central rachis */
+button.feather-cta::before{
+  content:"";position:absolute;inset:0;
+  background: linear-gradient(180deg, transparent 49%, rgba(6,21,28,.4) 49.5%, rgba(6,21,28,.4) 50.5%, transparent 51%);
+  pointer-events:none;
+}
+button.feather-cta:hover, button.feather-cta:focus-visible{
+  clip-path: ellipse(80% 56% at 50% 50%);
+  padding: 1rem 3.4rem;
+  outline:none;
+}
+
+/* ── FOOTER ─────────────────────────────────────────────────────── */
+footer.roost{
+  padding: 5vh 6vw;
+  border-top: 1px solid rgba(200,161,78,.2);
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:2rem;
+  font-family:var(--sans);font-size:.66rem;letter-spacing:.26em;
+  text-transform:uppercase;color:var(--iris-pale);
+  position:relative;z-index:3;
+}
+footer.roost a{color:var(--bone);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:.15rem}
+footer.roost a:hover, footer.roost a:focus-visible{border-bottom-color:var(--iris);outline:none}
+
+/* ── FOCUS RING — iris-gold, outside the element ───────────────── */
+:focus-visible{outline:2px solid var(--iris);outline-offset:3px}
+
+/* ══════════════════════════════════════════════════════════════════
+   REDUCED MOTION — birds settle, plumage stops shimmering,
+   scroll-driven freezes. Static composition still reads as intentional. */
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+  .feather{ opacity: var(--rm-opacity, .25) !important; }
+  .feather--bg{ --rm-opacity: .12 }
+  .feather--mg{ --rm-opacity: .26 }
+  .feather--fg{ --rm-opacity: .55 }
+  .sky .bird{ animation: none !important; }
+  .mark__glyph{ background: var(--iris); animation: none; }
+}
+
+/* ── Narrow-viewport corrections for the V (anchor mode) ────────── */
+@media (max-width: 760px){
+  @supports (anchor-name: --x){
+    .trailing{
+      position:relative !important;
+      top:auto !important;left:auto !important;right:auto !important;
+      display:block;margin:1.4rem 0 0;
+      transform: rotate(0) !important;
+      text-align: left !important;
+    }
+    .trailing--left-1, .trailing--left-2{ margin-left: 0; }
+    .trailing--right-1, .trailing--right-2{ margin-left: 8vw; }
+  }
+}
+
 </style>
 </head>
 <body>
-<main class="card">
-  <h1>Murmuration</h1>
-  <p>This template is <code>status: spec</code> — vocabulary written, HTML deliberately not built.</p>
-  <p>The bird vocabulary leans on <em>CSS Anchor Positioning</em> for a true reactive V-formation; Firefox does not yet ship it. The fixed-rotation fallback works but loses half the design's argument.</p>
-  <p>Better to wait for Firefox or for a real event to commission the page. See <a href="STATUS.md">STATUS.md</a> and <a href="../../templates/murmuration.edn">templates/murmuration.edn</a>.</p>
-  <p style="margin-top:2rem;font-size:.7rem;letter-spacing:.28em;text-transform:uppercase"><a href="../">← back to index</a></p>
+
+<!-- ── CHROME-RECOMMENDED NOTICE — appears only without anchor positioning ── -->
+<aside class="fallback-note" role="note" aria-label="Browser recommendation">
+  <strong style="color:var(--iris);font-weight:600">Best in Chrome / Edge / Brave / Antigravity.</strong><br>
+  This page uses CSS Anchor Positioning and scroll-driven animations. You're seeing a calmer, honest version.
+</aside>
+
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<!--                            HEADER                                  -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
+
+<header class="flock">
+
+  <div class="masthead">
+    <div class="mark">
+      <span class="mark__glyph" aria-hidden="true"></span>
+      <span>Murmuration · 2026</span>
+    </div>
+    <nav aria-label="Primary">
+      <a href="#call">Call</a>
+      <a href="#gather">Gather</a>
+      <a href="#alight">Alight</a>
+      <a href="#join">Join</a>
+    </nav>
+  </div>
+
+  <!-- ── V-FORMATION HEADLINE ───────────────────────────────────────
+       The lead bird is the anchor. Trailing lines pursue it via
+       CSS Anchor Positioning. -->
+
+  <div class="formation">
+    <h1 class="lead-bird">
+      At first light,<br>the <em>flock</em> arrives.
+    </h1>
+
+    <p class="trailing trailing--left-1">
+      A starling reads seven neighbours.
+    </p>
+    <p class="trailing trailing--right-1">
+      The shape is no one's decision.
+    </p>
+    <p class="trailing trailing--left-2">
+      It is everyone's at once.
+    </p>
+    <p class="trailing trailing--right-2">
+      The reedbed below holds its breath.
+    </p>
+  </div>
+
+  <!-- ── SVG FLIGHT-PATH OVERLAY ───────────────────────────────────
+       Three birds tracing real bezier curves across the header.
+       <animateMotion> drives the position — pure SVG, no JS. -->
+  <svg class="sky" viewBox="0 0 1200 800" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <!-- A flight path for each bird: three parameterised curves -->
+      <path id="path1" d="M -60,200 C 200,140 480,260 760,180 S 1100,300 1320,220" fill="none"/>
+      <path id="path2" d="M -80,420 C 240,360 520,500 820,400 S 1180,520 1340,460" fill="none"/>
+      <path id="path3" d="M -40,640 C 180,580 460,700 740,620 S 1080,740 1320,680" fill="none"/>
+
+      <!-- The bird glyph: a stylised silhouette (M-shape stretched) -->
+      <symbol id="bird" viewBox="-12 -8 24 16">
+        <path d="M -10,0 Q -6,-6 -2,-2 Q 0,-5 2,-2 Q 6,-6 10,0 Q 6,-2 2,0 Q 0,1 -2,0 Q -6,-2 -10,0 Z"/>
+      </symbol>
+    </defs>
+
+    <!-- Three birds, each animating along its own bezier -->
+    <use href="#bird" class="bird" width="22" height="14" x="-11" y="-7">
+      <animateMotion dur="38s" repeatCount="indefinite" rotate="auto" calcMode="spline" keyTimes="0;1" keySplines="0.4 0 0.6 1">
+        <mpath href="#path1"/>
+      </animateMotion>
+    </use>
+    <use href="#bird" class="bird" width="18" height="11" x="-9" y="-5.5">
+      <animateMotion dur="44s" begin="-6s" repeatCount="indefinite" rotate="auto" calcMode="spline" keyTimes="0;1" keySplines="0.4 0 0.6 1">
+        <mpath href="#path2"/>
+      </animateMotion>
+    </use>
+    <use href="#bird" class="bird" width="14" height="9" x="-7" y="-4.5">
+      <animateMotion dur="52s" begin="-12s" repeatCount="indefinite" rotate="auto" calcMode="spline" keyTimes="0;1" keySplines="0.4 0 0.6 1">
+        <mpath href="#path3"/>
+      </animateMotion>
+    </use>
+  </svg>
+
+</header>
+
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<!--                             MAIN                                   -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
+
+<main>
+
+  <!-- PANE 1 ─ THE CALL ────────────────────────────────────────── -->
+  <section class="pane pane--call" id="call" aria-labelledby="call-h">
+    <span class="feather feather--bg" aria-hidden="true"></span>
+    <span class="feather feather--mg" aria-hidden="true"></span>
+    <span class="feather feather--fg" aria-hidden="true"></span>
+
+    <div class="meta">
+      <span class="sonogram" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span>I. Call &nbsp;·&nbsp; the invitation</span>
+    </div>
+    <h2 id="call-h">An <em>invitation</em>, in pursuit angles.</h2>
+    <p class="body">
+      A murmuration is a flock of starlings forming a single moving shape against the dusk. No bird leads. Each one tracks roughly seven neighbours and adjusts in milliseconds. The shape that emerges has no architect.
+    </p>
+    <p class="body">
+      This page is built the same way. Lines of text take up positions <em>relative to one another</em>, not on a grid. The headline is the lead bird; everything else is in pursuit.
+    </p>
+    <p class="body">
+      A movement page is a coordination problem. Bring people into the same shape at the same moment without anyone having to be told.
+    </p>
+  </section>
+
+  <div class="between" aria-hidden="true"></div>
+
+  <!-- PANE 2 ─ THE GATHER ─────────────────────────────────────── -->
+  <section class="pane pane--gather" id="gather" aria-labelledby="gather-h">
+    <span class="feather feather--bg" aria-hidden="true"></span>
+    <span class="feather feather--mg" aria-hidden="true"></span>
+    <span class="feather feather--fg" aria-hidden="true"></span>
+
+    <div class="meta">
+      <span class="sonogram" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span>II. Gather &nbsp;·&nbsp; where to be, when</span>
+    </div>
+    <h2 id="gather-h">Three places to <em>arrive</em>.</h2>
+    <p class="body">
+      Below: three example gatherings. Replace with your own — the structure expects three to nine items. Anything fewer reads as quiet; anything more reads as flight.
+    </p>
+
+    <!-- Three example events. PLACEHOLDER content — comments mark each
+         field that an integrator will replace. -->
+    <div class="events">
+
+      <article class="event">
+        <!-- placeholder: real event date goes here -->
+        <svg class="bird-mark" viewBox="-12 -8 24 16" aria-hidden="true"><use href="#bird"/></svg>
+        <time datetime="2026-10-15">Wed 15 Oct · 06:40</time>
+        <h3>Dawn-chorus walk, <em>Ham Wall</em></h3>
+        <p>A guided listen along the reedbed at first light. Bring binoculars; the murmuration returns to roost as the chorus begins.</p>
+        <span class="where">Avalon Marshes · Somerset</span>
+      </article>
+
+      <article class="event">
+        <svg class="bird-mark" viewBox="-12 -8 24 16" aria-hidden="true"><use href="#bird"/></svg>
+        <time datetime="2026-10-22">Wed 22 Oct · 17:50</time>
+        <h3>Dusk count &amp; <em>shape-watch</em></h3>
+        <p>Volunteer observers welcome. We count the flock as it forms, and log the dominant shapes against last season.</p>
+        <span class="where">Aberystwyth Pier · Ceredigion</span>
+      </article>
+
+      <article class="event">
+        <svg class="bird-mark" viewBox="-12 -8 24 16" aria-hidden="true"><use href="#bird"/></svg>
+        <time datetime="2026-11-05">Wed 5 Nov · 16:15</time>
+        <h3>Reedbed work-party, <em>then watch</em></h3>
+        <p>Two hours of cutting; thermos and one hour of watching afterwards. The flock arrives reliably at 16:50 in early November.</p>
+        <span class="where">Leighton Moss · Lancashire</span>
+      </article>
+
+    </div>
+  </section>
+
+  <div class="between" aria-hidden="true"></div>
+
+  <!-- PANE 3 ─ THE ALIGHT ─────────────────────────────────────── -->
+  <section class="pane pane--alight" id="alight" aria-labelledby="alight-h">
+    <span class="feather feather--bg" aria-hidden="true"></span>
+    <span class="feather feather--mg" aria-hidden="true"></span>
+    <span class="feather feather--fg" aria-hidden="true"></span>
+
+    <div class="meta">
+      <span class="sonogram" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span>III. Alight &nbsp;·&nbsp; how the flock lands</span>
+    </div>
+    <h2 id="alight-h">When the shape <em>chooses</em> a place.</h2>
+    <p class="body">
+      The dominant theory: starlings descend to roost when the flock's collective response time to a perceived predator drops below a threshold. Coordination becomes trust. Trust becomes the decision to land.
+    </p>
+    <p class="body">
+      <em>This page is the same.</em> A clear shape, a confident invitation, and the people you want already know where they're going.
+    </p>
+  </section>
+
 </main>
+
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<!--                             CTA — JOIN                             -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
+
+<section class="cta-pane" id="join" aria-labelledby="join-h">
+  <h2 id="join-h">Join the <em>flock</em>.</h2>
+  <p>One email per season, with the next set of dates and the recordings from the last gatherings. You can leave whenever the shape stops fitting.</p>
+
+  <!-- Real form. Honest mailto: action — no fake backend. -->
+  <form class="join" action="mailto:flock@example.org" method="post" enctype="text/plain" aria-label="Join the murmuration mailing list">
+    <div>
+      <label for="name">Name (optional)</label>
+      <input id="name" name="name" type="text" autocomplete="name" placeholder="how you're called">
+    </div>
+    <div>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@somewhere.uk">
+    </div>
+    <button type="submit" class="feather-cta">Take wing</button>
+  </form>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<!--                             FOOTER                                 -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
+
+<footer class="roost">
+  <span>Murmuration · template VII · v2 · 2026</span>
+  <span><a href="../">← back to the gallery</a></span>
+</footer>
+
 </body>
 </html>

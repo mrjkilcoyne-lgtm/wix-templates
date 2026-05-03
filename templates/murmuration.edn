@@ -1,6 +1,11 @@
 {:slug     "murmuration"
  :category "movement-event"
- :status   :spec
+ :status   :built
+ :built    {:size-kb 32.6
+            :palette-shipped :peacock
+            :browser-target "Chrome / Edge / Brave / Antigravity 125+"
+            :fallback "graceful: stacked trailing lines, no fake V, small Chrome-recommended note"
+            :date "2026-05-03"}
  :reference "Birds — V-formation flight, plumage iridescence, song-as-territory, peacock / kingfisher / kestrel / magpie / hummingbird palettes, starling murmurations"
  :title    "Murmuration — an event page that arrives in formation"
  :tagline  "V-formation typography. Plumage palettes per page. Layered foreground/midground/background like wings. Scroll-driven flight paths."
@@ -38,10 +43,18 @@
  :real-world-use
  "An event / movement / mass-action page. Real clients: protests, conservation rallies, AGM/founder-summit events, choir performances, dawn-chorus walks, environmental campaigns, anything where coordinated arrival is the point. Also viable as a portfolio where each item flies in."
 
- :why-spec-not-built
- "CSS Anchor Positioning is still uneven across browsers (Chrome 125+, Safari 26+, Firefox not shipping at time of writing). The V-formation discipline only earns its place when the page can use real anchors; the fixed-rotation fallback works but loses half the design's argument. Better to spec it richly here and build when Firefox lands anchor positioning, or build with a JS-driven anchor polyfill once a real event commissions the page."
+ :build-notes
+ "Built Chrome-native 2026-05-03. The earlier 'wait for Firefox' gate was the wrong frame — Matt's stack is Chromium (Antigravity), and a graceful fallback that doesn't FAKE the V (just honestly stacks the trailing lines with a small Chrome-recommended note) is more honest than withholding the page. Peacock palette committed. Worked example: conservation event series — dawn-chorus walks, dusk counts, reedbed work-parties. Real reedbed sites (Ham Wall, Aberystwyth Pier, Leighton Moss) with placeholder dates marked in HTML comments. Three header birds trace bezier flight-paths via SVG <animateMotion> with rotate=auto, banking along the curve. Feather panes parallax on scroll via View Timeline at three speeds. The container-query event grid was a discovery — pane width drives the column count, not viewport, so the grid stays right whether the pane is full-bleed or constrained."
+
+ :discoveries
+ ["Anchor positioning's `top: anchor(bottom)` + `left: calc(anchor(right) + Nvw)` with transform-origin and rotate produces a true reactive V — when the lead bird's font-size changes (clamp), the trailing lines re-pursue automatically. This is the move."
+  "color-mix(in oklab, ...) lets the text-shadow chain stay coherent across plumage colours without manually mixing — Pavo cristatus iridescence reads."
+  "View Timeline's animation-range: entry 0% cover 30% on the bird-mark glyph creates an arrival animation that feels intentional, not gratuitous — the bird literally arrives as the card enters."
+  "Fraunces variable axes (opsz, SOFT, WONK) earn their place — the lead bird uses opsz 144 + SOFT 100 + italic WONK on the emphasised word, which echoes the bird-shape of the lower-case 'g' descender and rounded counters."]
 
  :browser-gates
- {:required    ["SVG <animateMotion>", "clip-path:ellipse"]
-  :progressive ["CSS Anchor Positioning (graceful fallback to fixed-rotation V)"
-                "View Timeline / scroll-driven animations (graceful fallback to static layered feathers)"]}}
+ {:required    ["SVG <animateMotion>", "clip-path:ellipse", "color-mix"]
+  :progressive ["CSS Anchor Positioning (Chrome 125+; honest stacked fallback elsewhere)"
+                "View Timeline / scroll-driven animations (Chrome 115+; static composition fallback)"
+                "@property registered custom properties (broad support; iridescence becomes static without it)"
+                "@container queries (broad support; event grid stays 1-col without)"]}}

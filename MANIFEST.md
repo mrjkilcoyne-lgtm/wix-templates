@@ -10,7 +10,7 @@ _v2: outside the box — painters and nature as design vocabulary._
 | IV | `pressure-front` | Synoptic meteorology — fronts, isobars | `built` | Process / journey / longread with natural drama | `pressure-front.edn` |
 | V | `lily-pond` | Monet, *Water Lilies* (1914–26) | `spec` | Ambient portfolio / archive | `lily-pond.edn` |
 | VI | `factory-grid` | Warhol, *Marilyn / Soup Cans* (1962) | `spec` | Repetition catalogue | `factory-grid.edn` |
-| VII | `murmuration` | Bird V-formations, plumage iridescence | `spec` | Movement / event / flock-arrival page | `murmuration.edn` |
+| VII | `murmuration` | Bird V-formations, plumage iridescence | `built` | Movement / event / flock-arrival page | `murmuration.edn` |
 
 ## Status meanings
 
@@ -28,6 +28,10 @@ _v2: outside the box — painters and nature as design vocabulary._
 > / "the Rothko one" — it doesn't ship.
 
 v2 honours this rule. See `STATUS.md` for the honest assessment.
+
+## Chrome-targeted templates
+
+`murmuration` ships Chrome-native (CSS Anchor Positioning + scroll-driven animations). It carries an `@supports not (anchor-name: --x)` block that serves a calmer, honest fallback to non-Chrome browsers — no faked V — with a small recommendation to use Chrome / Edge / Brave / Antigravity. Matt's stack is Chromium, so this was the right gate; the earlier "wait for Firefox" framing was retired.
 
 ## v1 → v2
 
